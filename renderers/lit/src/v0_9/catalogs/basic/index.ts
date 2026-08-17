@@ -17,4 +17,24 @@
 /**
  * Re-exported for backwards compatibility.
  */
-export {basicCatalog} from '@a2ui/web_core/v0_9/basic_catalog';
+export {
+  basicCatalog,
+  A2uiAudioPlayer,
+  A2uiButton,
+  A2uiCard,
+  A2uiCheckBox,
+  A2uiChoicePicker,
+  A2uiColumn,
+  A2uiDateTimeInput,
+  A2uiDivider,
+  A2uiIcon,
+  A2uiImage,
+  A2uiList,
+  A2uiModal,
+  A2uiRow,
+  A2uiSlider,
+  A2uiTabs,
+  A2uiText,
+  A2uiTextField,
+  A2uiVideo,
+} from '@a2ui/web_core/v0_9/basic_catalog';
