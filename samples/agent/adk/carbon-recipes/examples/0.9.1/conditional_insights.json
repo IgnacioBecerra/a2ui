@@ -1,0 +1,177 @@
+[
+  {
+    "version": "v0.9.1",
+    "createSurface": {
+      "surfaceId": "conditional-insights",
+      "catalogId": "https://a2ui.org/samples/carbon-recipes/catalog.json"
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateComponents": {
+      "surfaceId": "conditional-insights",
+      "components": [
+        {
+          "id": "element-1782499437616-d1uguwfub",
+          "component": "Grid",
+          "full-width": true,
+          "children": [
+            "element-1782499439259-pu71lobfd",
+            "element-1782499441225-lgu3pqsdh",
+            "element-1782499443334-6tjzgzcvg",
+            "element-1782499445275-iixm9ktf9"
+          ]
+        },
+        {
+          "id": "element-1782499439259-pu71lobfd",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 4,
+          "children": [
+            "element-1782499508920-t95e2gp0h"
+          ]
+        },
+        {
+          "id": "element-1782499441225-lgu3pqsdh",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 4,
+          "children": [
+            "element-1782499511062-ovgkynxdx"
+          ]
+        },
+        {
+          "id": "element-1782499443334-6tjzgzcvg",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 4,
+          "children": [
+            "element-1782499513229-2tqjs1b38"
+          ]
+        },
+        {
+          "id": "element-1782499445275-iixm9ktf9",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 4,
+          "children": [
+            "element-1782499515479-yy6f4qi8u"
+          ]
+        },
+        {
+          "id": "element-1782499508920-t95e2gp0h",
+          "component": "Tile",
+          "children": [
+            "element-1782499527421-bc5af8ecy"
+          ]
+        },
+        {
+          "id": "element-1782499511062-ovgkynxdx",
+          "component": "Tile",
+          "children": [
+            "element-1782499529062-y8bymzgpr"
+          ]
+        },
+        {
+          "id": "element-1782499513229-2tqjs1b38",
+          "component": "Tile",
+          "children": [
+            "element-1782499531071-dzou3wgll"
+          ]
+        },
+        {
+          "id": "element-1782499515479-yy6f4qi8u",
+          "component": "Tile",
+          "children": [
+            "element-1782499533163-e4k76qqdb"
+          ]
+        },
+        {
+          "id": "element-1782499527421-bc5af8ecy",
+          "component": "BigNumber",
+          "value": 5,
+          "total": 13,
+          "label": "CPU",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        },
+        {
+          "id": "element-1782499529062-y8bymzgpr",
+          "component": "BigNumber",
+          "value": 5,
+          "total": 13,
+          "label": "Memory",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        },
+        {
+          "id": "element-1782499531071-dzou3wgll",
+          "component": "BigNumber",
+          "value": 5,
+          "total": 13,
+          "label": "Errors",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        },
+        {
+          "id": "element-1782499533163-e4k76qqdb",
+          "component": "BigNumber",
+          "value": 5,
+          "total": 13,
+          "label": "Latency",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      ]
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateDataModel": {
+      "surfaceId": "conditional-insights",
+      "path": "/",
+      "value": {
+        "CPU": {
+          "value": 5,
+          "total": 13
+        },
+        "Memory": {
+          "value": 5,
+          "total": 13
+        },
+        "Errors": {
+          "value": 5,
+          "total": 13
+        },
+        "Latency": {
+          "value": 5,
+          "total": 13
+        }
+      }
+    }
+  }
+]

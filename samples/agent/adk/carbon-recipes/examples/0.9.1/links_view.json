@@ -1,0 +1,108 @@
+[
+  {
+    "version": "v0.9.1",
+    "createSurface": {
+      "surfaceId": "links-view",
+      "catalogId": "https://a2ui.org/samples/carbon-recipes/catalog.json"
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateComponents": {
+      "surfaceId": "links-view",
+      "components": [
+        {
+          "id": "element-1782499996725-jy85vp11i",
+          "component": "Grid",
+          "full-width": true,
+          "children": [
+            "element-1782499998840-1q7zbz2py",
+            "element-1782500000935-z1haudig1",
+            "element-1782501144670-ebx7qt4dx"
+          ]
+        },
+        {
+          "id": "element-1782499998840-1q7zbz2py",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 10,
+          "children": [
+            "element-1782500719076-dgk4llcyx"
+          ]
+        },
+        {
+          "id": "element-1782500000935-z1haudig1",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 6,
+          "children": [
+            "element-1782500721251-6d2sq9akr"
+          ]
+        },
+        {
+          "id": "element-1782501144670-ebx7qt4dx",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 16,
+          "children": [
+            "element-1782501151220-ju1h9dlr6"
+          ]
+        },
+        {
+          "id": "element-1782500719076-dgk4llcyx",
+          "component": "Tile",
+          "children": [
+            "element-1782501009347-xnk3tou0v"
+          ]
+        },
+        {
+          "id": "element-1782500721251-6d2sq9akr",
+          "component": "Tile",
+          "children": [
+            "element-1782501062156-cvpepxcc7"
+          ]
+        },
+        {
+          "id": "element-1782501151220-ju1h9dlr6",
+          "component": "Tile",
+          "children": [
+            "element-1782501165370-sb6mak88e"
+          ]
+        },
+        {
+          "id": "element-1782501009347-xnk3tou0v",
+          "component": "DataTable",
+          "size": "md"
+        },
+        {
+          "id": "element-1782501062156-cvpepxcc7",
+          "component": "ContainedList",
+          "label": "Incidents",
+          "kind": "on-page",
+          "size": "lg"
+        },
+        {
+          "id": "element-1782501165370-sb6mak88e",
+          "component": "ContainedList",
+          "label": "Action log",
+          "kind": "on-page",
+          "size": "lg"
+        }
+      ]
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateDataModel": {
+      "surfaceId": "links-view",
+      "path": "/",
+      "value": {
+        "Incidents": [],
+        "Action log": []
+      }
+    }
+  }
+]

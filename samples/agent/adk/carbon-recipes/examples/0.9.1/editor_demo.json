@@ -1,0 +1,215 @@
+[
+  {
+    "version": "v0.9.1",
+    "createSurface": {
+      "surfaceId": "editor-demo",
+      "catalogId": "https://a2ui.org/samples/carbon-recipes/catalog.json"
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateComponents": {
+      "surfaceId": "editor-demo",
+      "components": [
+        {
+          "id": "element-1782492497664-743ky9hy1",
+          "component": "Grid",
+          "full-width": true,
+          "children": [
+            "element-1782492504858-1oxrqc96q",
+            "element-1782492508026-uuhtpggey",
+            "element-1782492510209-56ewyqfyx",
+            "element-1782492572397-ah40mvlon",
+            "element-1782492587739-a6ktiu9qo",
+            "element-1782493087842-xoqj9mbzo"
+          ]
+        },
+        {
+          "id": "element-1782492504858-1oxrqc96q",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 4,
+          "children": [
+            "element-1782492625503-g96mjqixr"
+          ]
+        },
+        {
+          "id": "element-1782492508026-uuhtpggey",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 4,
+          "children": [
+            "element-1782492628568-08cv7q6ap"
+          ]
+        },
+        {
+          "id": "element-1782492510209-56ewyqfyx",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 8,
+          "children": [
+            "element-1782492630827-yc38jmdwe"
+          ]
+        },
+        {
+          "id": "element-1782492572397-ah40mvlon",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 8,
+          "children": [
+            "element-1782492779557-8kbqgb1v6"
+          ]
+        },
+        {
+          "id": "element-1782492587739-a6ktiu9qo",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 8,
+          "children": [
+            "element-1782492847069-g8yb8k860"
+          ]
+        },
+        {
+          "id": "element-1782493087842-xoqj9mbzo",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 8,
+          "children": [
+            "element-1782493163612-1ytdczt64"
+          ]
+        },
+        {
+          "id": "element-1782492625503-g96mjqixr",
+          "component": "Tile",
+          "children": [
+            "element-1782492648832-20cobwp7d"
+          ]
+        },
+        {
+          "id": "element-1782492628568-08cv7q6ap",
+          "component": "Tile",
+          "children": [
+            "element-1782492719624-7um04oskp"
+          ]
+        },
+        {
+          "id": "element-1782492630827-yc38jmdwe",
+          "component": "Tile",
+          "children": [
+            "element-1782492732381-lrkfh2axe"
+          ]
+        },
+        {
+          "id": "element-1782492779557-8kbqgb1v6",
+          "component": "Tile",
+          "children": [
+            "element-1782492803682-ggiqfv47p"
+          ]
+        },
+        {
+          "id": "element-1782492847069-g8yb8k860",
+          "component": "Tile",
+          "children": [
+            "element-1782492867454-pjc6lzrfp"
+          ]
+        },
+        {
+          "id": "element-1782493163612-1ytdczt64",
+          "component": "Tile",
+          "children": [
+            "element-1782494957144-rblcrud0r"
+          ]
+        },
+        {
+          "id": "element-1782492648832-20cobwp7d",
+          "component": "BigNumber",
+          "value": 5,
+          "total": 13,
+          "label": "CPU Usage",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        },
+        {
+          "id": "element-1782492719624-7um04oskp",
+          "component": "BigNumber",
+          "value": 5,
+          "total": 13,
+          "label": "Memory usage",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        },
+        {
+          "id": "element-1782492732381-lrkfh2axe",
+          "component": "BigNumber",
+          "value": 5,
+          "total": 13,
+          "label": "Active servers",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        },
+        {
+          "id": "element-1782492803682-ggiqfv47p",
+          "component": "DonutChart",
+          "title": "Browser market share",
+          "height": "400px"
+        },
+        {
+          "id": "element-1782492867454-pjc6lzrfp",
+          "component": "AreaChart",
+          "title": "Area Chart",
+          "height": "400px"
+        },
+        {
+          "id": "element-1782494957144-rblcrud0r",
+          "component": "ContainedList",
+          "label": "Incidents",
+          "kind": "on-page",
+          "size": "lg"
+        }
+      ]
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateDataModel": {
+      "surfaceId": "editor-demo",
+      "path": "/",
+      "value": {
+        "CPU Usage": {
+          "value": 5,
+          "total": 13
+        },
+        "Memory usage": {
+          "value": 5,
+          "total": 13
+        },
+        "Active servers": {
+          "value": 5,
+          "total": 13
+        },
+        "Incidents": []
+      }
+    }
+  }
+]

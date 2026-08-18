@@ -136,10 +136,20 @@ class DirectJsonStreamParserV09(DirectJsonStreamParser):
 
         if MSG_TYPE_UPDATE_COMPONENTS in obj:
             self.add_msg_type(MSG_TYPE_UPDATE_COMPONENTS)
-            self.root_id = obj[MSG_TYPE_UPDATE_COMPONENTS].get(
-                'root', self.root_id or DEFAULT_ROOT_ID
-            )
-            components = obj[MSG_TYPE_UPDATE_COMPONENTS].get('components', [])
+            uc = obj[MSG_TYPE_UPDATE_COMPONENTS]
+            components = uc.get('components', [])
+            explicit_root = uc.get('root')
+            if explicit_root:
+                self.root_id = explicit_root
+            elif not self.root_id or self.root_id == DEFAULT_ROOT_ID:
+                # v0.9.1: no explicit root key — the first component in the list
+                # is treated as the root (matches the streaming write order used
+                # by the LLM and the example files).
+                first_id = next(
+                    (c['id'] for c in components if isinstance(c, dict) and 'id' in c),
+                    DEFAULT_ROOT_ID,
+                )
+                self.root_id = first_id
             for comp in components:
                 if isinstance(comp, dict) and 'id' in comp:
                     self._seen_components[comp['id']] = comp

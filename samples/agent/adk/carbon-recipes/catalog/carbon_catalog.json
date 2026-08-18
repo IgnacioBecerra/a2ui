@@ -1,0 +1,2575 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a2ui.org/samples/carbon-recipes/catalog.json",
+  "catalogId": "https://a2ui.org/samples/carbon-recipes/catalog.json",
+  "title": "A2UI Carbon Web Components Catalog",
+  "description": "Auto-generated A2UI catalog derived from @carbon/web-components custom-elements.json. Components render as cds-* Carbon Design System web components.",
+  "components": {
+    "Button": {
+      "type": "object",
+      "description": "Button.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "Button"
+            },
+            "autofocus": {
+              "type": "boolean",
+              "description": "`true` if the button should have input focus when the page loads.",
+              "default": false
+            },
+            "batch-action": {
+              "type": "boolean",
+              "description": "`true` if the button is being used within a data table batch action toolbar",
+              "default": false
+            },
+            "button-class-name": {
+              "type": "string",
+              "description": "Specify an optional className to be added to your Button"
+            },
+            "danger-description": {
+              "type": "string",
+              "description": "Specify the message read by screen readers for the danger button variants"
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "Specify whether the Button should be disabled, or not",
+              "default": false
+            },
+            "download": {
+              "type": "string",
+              "description": "The default file name, used if this button is rendered as `<a>`."
+            },
+            "has-main-content": {
+              "type": "boolean",
+              "description": "`true` if there is a non-icon content.",
+              "default": false
+            },
+            "href": {
+              "type": "string",
+              "description": "Optionally specify an href for your Button to become an `<a>` element"
+            },
+            "hreflang": {
+              "type": "string",
+              "description": "The language of what `href` points to, if this button is rendered as `<a>`."
+            },
+            "isExpressive": {
+              "type": "boolean",
+              "description": "Specify whether the Button is expressive, or not.",
+              "default": false
+            },
+            "isSelected": {
+              "type": "boolean",
+              "description": "Specify whether the Button is currently selected. Only applies to the icon only Ghost variant.",
+              "default": false
+            },
+            "kind": {
+              "type": "string",
+              "description": "Specify the kind of Button you want to create. `primary`, `secondary`,`tertiary`, `ghost`, `danger`, `danger-tertiary`, `danger-ghost`",
+              "default": "primary"
+            },
+            "link-role": {
+              "type": "string",
+              "description": "The a11y role for `<a>`.",
+              "default": "button"
+            },
+            "openTooltip": {
+              "type": "boolean",
+              "description": "Boolean to determine if tooltip is open.",
+              "default": false
+            },
+            "ping": {
+              "type": "string",
+              "description": "URLs to ping, if this button is rendered as `<a>`."
+            },
+            "rel": {
+              "type": "string",
+              "description": "Optionally specify a `rel` when using an `<a>` element."
+            },
+            "size": {
+              "type": "string",
+              "description": "Specify the size of the button, from the following list of sizes: `xs`, `sm`, `md`, `lg`, `xl`, `2xl`",
+              "default": "lg"
+            },
+            "tab-index": {
+              "type": "number",
+              "description": "Optional prop to specify the tabIndex of the Button",
+              "default": 0
+            },
+            "target": {
+              "type": "string",
+              "description": "Optionally specify a `target` when using an `<a>` element."
+            },
+            "tooltip-alignment": {
+              "type": "string",
+              "description": "Specify the alignment of the tooltip to the icon-only button.\nCan be one of: start, center, or end."
+            },
+            "tooltip-position": {
+              "type": "string",
+              "description": "Specify the direction of the tooltip for icon-only buttons.\nCan be either top, right, bottom, or left.",
+              "default": "top"
+            },
+            "tooltip-text": {
+              "type": "string",
+              "description": "If rendering an `icon-only` button through `slot=\"icon\"`, Specify the text to be rendered in the tooltip. If using\n`cds-badge-indicator` with no count prop then the text should include describing there is a new notification."
+            },
+            "type": {
+              "type": "string",
+              "description": "Optional prop to specify the type of the Button.",
+              "default": "button"
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "ComboBoxItem": {
+      "type": "object",
+      "description": "Combo box item.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "ComboBoxItem"
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "`true` if this dropdown item should be disabled.",
+              "default": false
+            },
+            "size": {
+              "type": "string",
+              "description": "Dropdown size.",
+              "default": "md"
+            },
+            "value": {
+              "type": "string",
+              "description": "The `value` attribute that is set to the parent `<cds-dropdown>` when this dropdown item is selected."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "ComboBox": {
+      "type": "object",
+      "description": "Combo box.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "ComboBox"
+            },
+            "clear-selection-label": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the icon to clear selection.",
+              "default": "Clear selection"
+            },
+            "input-label": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the `<input>` for filtering."
+            },
+            "should-filter-item": {
+              "type": "string",
+              "description": "Provide custom filtering behavior. This attribute will be ignored if\n`typeahead` is enabled and will default to `true`",
+              "default": "false"
+            },
+            "typeahead": {
+              "type": "boolean",
+              "description": "**Experimental**: will enable autocomplete and typeahead for the input field.",
+              "default": false
+            },
+            "allow-custom-value": {
+              "type": "boolean",
+              "description": "`true` to allow custom values that do not match any item in the list.",
+              "default": false
+            },
+            "aria-label": {
+              "type": "string",
+              "description": "'aria-label' of the ListBox component.\nSpecify a label to be read by screen readers on the container node"
+            },
+            "direction": {
+              "type": "string",
+              "description": "Specify the direction of the dropdown. Can be either top or bottom.",
+              "default": "bottom"
+            },
+            "autoalign": {
+              "type": "boolean",
+              "description": "Specify whether auto align functionality should be applied",
+              "default": false
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "`true` if this dropdown should be disabled.",
+              "default": false
+            },
+            "helper-text": {
+              "type": "string",
+              "description": "The helper text."
+            },
+            "hide-label": {
+              "type": "boolean",
+              "description": "Specify whether the title text should be hidden or not",
+              "default": false
+            },
+            "invalid-text": {
+              "type": "string",
+              "description": "Message which is displayed if the value is invalid."
+            },
+            "title-text": {
+              "type": "string",
+              "description": "Provide the title text that will be read by a screen reader when visiting this control"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name for the dropdown in the `FormData`"
+            },
+            "open": {
+              "type": "boolean",
+              "description": "`true` if this dropdown should be open.",
+              "default": false
+            },
+            "read-only": {
+              "type": "boolean",
+              "description": "Whether or not the Dropdown is readonly",
+              "default": false
+            },
+            "isFluid": {
+              "type": "boolean",
+              "description": "Specify whether the dropdown is fluid or not",
+              "default": false
+            },
+            "size": {
+              "type": "string",
+              "description": "Dropdown size.",
+              "default": "md"
+            },
+            "toggle-label-closed": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the UI indicating the closed state."
+            },
+            "toggle-label-open": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the UI indicating the open state."
+            },
+            "label": {
+              "type": "string",
+              "description": "Generic label that will be used as the textual representation of what this field is for"
+            },
+            "type": {
+              "type": "string",
+              "description": "`true` if this dropdown should use the inline UI variant."
+            },
+            "warn": {
+              "type": "boolean",
+              "description": "Specify whether the control is currently in warning state",
+              "default": false
+            },
+            "warn-text": {
+              "type": "string",
+              "description": "Provide the text that is displayed when the control is in warning state"
+            },
+            "invalid": {
+              "type": "boolean",
+              "description": "`true` to show the UI of the invalid state.",
+              "default": false
+            },
+            "required": {
+              "type": "boolean",
+              "description": "`true` if the value is required.",
+              "default": false
+            },
+            "required-validity-message": {
+              "type": "string",
+              "description": "The special validity message for `required`.",
+              "default": "Please fill out this field."
+            },
+            "validity-message": {
+              "type": "string",
+              "description": "The validity message."
+            },
+            "value": {
+              "type": "string",
+              "description": "The value of the selected item."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "ContainedListItem": {
+      "type": "object",
+      "description": "Contained list item.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "ContainedListItem"
+            },
+            "clickable": {
+              "type": "boolean",
+              "description": "Whether this item is clickable",
+              "default": false
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "Whether this item is disabled.",
+              "default": false
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "ContainedList": {
+      "type": "object",
+      "description": "Contained list.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "ContainedList"
+            },
+            "is-inset": {
+              "type": "boolean",
+              "description": "Specify whether the dividing lines in between list items should be inset.",
+              "default": false
+            },
+            "kind": {
+              "type": "string",
+              "description": "The kind of ContainedList you want to display",
+              "default": "on-page"
+            },
+            "label": {
+              "type": "string",
+              "description": "A label describing the contained list."
+            },
+            "size": {
+              "type": "string",
+              "enum": [
+                "md",
+                "sm",
+                "lg",
+                "xl"
+              ],
+              "description": "Specify the size of the contained list."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "TableBody": {
+      "type": "object",
+      "description": "Data table body.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "TableBody"
+            },
+            "use-zebra-styles": {
+              "type": "boolean",
+              "description": "TODO: Uncomment when Carbon fully implements sticky header\nSpecify whether the header should be sticky.\nStill experimental: may not work with every combination of table props",
+              "default": false
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "TableCell": {
+      "type": "object",
+      "description": "Data table cell.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "TableCell"
+            },
+            "overflow-menu-on-hover": {
+              "type": "boolean",
+              "description": "Specify whether the overflow menu (if it exists) should be shown always, or only on hover",
+              "default": false
+            },
+            "size": {
+              "type": "string",
+              "description": "The table size."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "TableHead": {
+      "type": "object",
+      "description": "Data table header.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "TableHead"
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "TableHeaderCell": {
+      "type": "object",
+      "description": "Data table header cell.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "TableHeaderCell"
+            },
+            "expandable": {
+              "type": "boolean",
+              "description": "`true` if the table has expandable rows",
+              "default": false
+            },
+            "is-selectable": {
+              "type": "boolean",
+              "description": "`true` if this table has selectable rows",
+              "default": false
+            },
+            "is-sortable": {
+              "type": "boolean",
+              "description": "`true` if this table header column should be sortable",
+              "default": false
+            },
+            "sort-active": {
+              "type": "boolean",
+              "description": "`true` if this table header cell is of a primary sorting column.",
+              "default": false
+            },
+            "sort-cycle": {
+              "type": "string",
+              "description": "The table sort cycle in use."
+            },
+            "sort-direction": {
+              "type": "string",
+              "description": "The table sort direction.\nIf present, this table header cell will have a sorting UI. Choose between `ascending` or `descending`."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "TableHeaderRow": {
+      "type": "object",
+      "description": "Data table header row.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "TableHeaderRow"
+            },
+            "batch-expansion": {
+              "type": "boolean",
+              "description": "`true` if this table should support batch expansion",
+              "default": false
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "`true` if this table row should be disabled.",
+              "default": false
+            },
+            "filtered": {
+              "type": "boolean",
+              "description": "`true` if this table row should be filtered out.",
+              "default": false
+            },
+            "hide-checkbox": {
+              "type": "boolean",
+              "description": "Specify whether the checkbox should be present in the DOM,\nbut invisible and uninteractable.",
+              "default": false
+            },
+            "highlighted": {
+              "type": "boolean",
+              "description": "`true` if the table row should be highlighted.",
+              "default": false
+            },
+            "overflow-menu-on-hover": {
+              "type": "boolean",
+              "description": "Specify whether the overflow menu (if it exists) should be shown always, or only on hover",
+              "default": false
+            },
+            "selected": {
+              "type": "boolean",
+              "description": "`true` if this table row should be selected.",
+              "default": false
+            },
+            "selection-label": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the `<label>` for selection.",
+              "default": "Select row"
+            },
+            "selection-name": {
+              "type": "string",
+              "description": "The `name` attribute for the `<input>` for selection.\nIf present, this table row will be a selectable one."
+            },
+            "selection-value": {
+              "type": "string",
+              "description": "The `value` attribute for the `<input>` for selection."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "TableRow": {
+      "type": "object",
+      "description": "Data table row.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "TableRow"
+            },
+            "batch-expansion": {
+              "type": "boolean",
+              "description": "`true` if this table should support batch expansion",
+              "default": false
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "`true` if this table row should be disabled.",
+              "default": false
+            },
+            "filtered": {
+              "type": "boolean",
+              "description": "`true` if this table row should be filtered out.",
+              "default": false
+            },
+            "hide-checkbox": {
+              "type": "boolean",
+              "description": "Specify whether the checkbox should be present in the DOM,\nbut invisible and uninteractable.",
+              "default": false
+            },
+            "highlighted": {
+              "type": "boolean",
+              "description": "`true` if the table row should be highlighted.",
+              "default": false
+            },
+            "overflow-menu-on-hover": {
+              "type": "boolean",
+              "description": "Specify whether the overflow menu (if it exists) should be shown always, or only on hover",
+              "default": false
+            },
+            "selected": {
+              "type": "boolean",
+              "description": "`true` if this table row should be selected.",
+              "default": false
+            },
+            "selection-label": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the `<label>` for selection.",
+              "default": "Select row"
+            },
+            "selection-name": {
+              "type": "string",
+              "description": "The `name` attribute for the `<input>` for selection.\nIf present, this table row will be a selectable one."
+            },
+            "selection-value": {
+              "type": "string",
+              "description": "The `value` attribute for the `<input>` for selection."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "TableToolbarContent": {
+      "type": "object",
+      "description": "Table toolbar content.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "TableToolbarContent"
+            },
+            "has-batch-actions": {
+              "type": "boolean",
+              "description": "`true` if this batch actions bar is active.",
+              "default": false
+            },
+            "size": {
+              "type": "string",
+              "description": "Table toolbar contents size"
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "TableToolbarSearch": {
+      "type": "object",
+      "description": "Table toolbar search.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "TableToolbarSearch"
+            },
+            "persistent": {
+              "type": "boolean",
+              "description": "`true` if the search box should be always be open.",
+              "default": false
+            },
+            "autocomplete": {
+              "type": "string",
+              "description": "Specify an optional value for the autocomplete property on the underlying <input>,\ndefaults to \"off\"",
+              "default": "off"
+            },
+            "autofocus": {
+              "type": "boolean",
+              "description": "Sets the input to be focussed automatically on page load. Defaults to false",
+              "default": false
+            },
+            "close-button-label-text": {
+              "type": "string",
+              "description": "Specify a label to be read by screen readers on the \"close\" button"
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "`true` if the search box should be disabled.",
+              "default": false
+            },
+            "expandable": {
+              "type": "boolean",
+              "description": "`true` if the search bar can be expandable",
+              "default": false
+            },
+            "expanded": {
+              "type": "boolean",
+              "description": "`true` if the search box should be expanded.",
+              "default": false
+            },
+            "hasCustomIcon": {
+              "type": "boolean",
+              "default": false
+            },
+            "label-text": {
+              "type": "string",
+              "description": "The label text."
+            },
+            "name": {
+              "type": "string",
+              "description": "The form name in `FormData`."
+            },
+            "role": {
+              "type": "string",
+              "description": "Specify the role for the underlying <input>, defaults to searchbox"
+            },
+            "placeholder": {
+              "type": "string",
+              "description": "The placeholder text.",
+              "default": "Search"
+            },
+            "size": {
+              "type": "string",
+              "description": "The search box size.",
+              "default": "lg"
+            },
+            "type": {
+              "type": "string",
+              "description": "The `<input>` name."
+            },
+            "value": {
+              "type": "string",
+              "description": "The value."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "TableToolbar": {
+      "type": "object",
+      "description": "Table toolbar.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "TableToolbar"
+            },
+            "size": {
+              "type": "string",
+              "description": "Toolbar size"
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "Table": {
+      "type": "object",
+      "description": "Data table.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "Table"
+            },
+            "batch-expansion": {
+              "type": "boolean",
+              "description": "`true` if this table should support batch expansion",
+              "default": false
+            },
+            "expandable": {
+              "type": "boolean",
+              "description": "Specify whether the rows should be able to be expandable",
+              "default": false
+            },
+            "filterRows": {
+              "type": "string",
+              "description": "The method used when filtering the table with the search bar.\nCan be replaced with custom method.",
+              "default": "(rowText: string, searchString: string) =>\\n    rowText.toLowerCase().indexOf(searchString.toLowerCase()) < 0"
+            },
+            "headerCount": {
+              "type": "number",
+              "description": "The total headers",
+              "default": 0
+            },
+            "is-selectable": {
+              "type": "boolean",
+              "description": "`true` if this table contains selectable rows",
+              "default": false
+            },
+            "is-sortable": {
+              "type": "boolean",
+              "description": "`true` if this table should support sorting.",
+              "default": false
+            },
+            "locale": {
+              "type": "string",
+              "description": "The table size.",
+              "default": "en"
+            },
+            "overflow-menu-on-hover": {
+              "type": "boolean",
+              "description": "Specify whether the overflow menu (if it exists) should be shown always, or only on hover",
+              "default": false
+            },
+            "radio": {
+              "type": "boolean",
+              "description": "Specify whether the control should be a radio button or inline checkbox",
+              "default": false
+            },
+            "size": {
+              "type": "string",
+              "description": "The table size.",
+              "default": "lg"
+            },
+            "use-static-width": {
+              "type": "boolean",
+              "description": "TODO: Uncomment when Carbon fully implements sticky header\nSpecify whether the header should be sticky.\nStill experimental: may not work with every combination of table props",
+              "default": false
+            },
+            "use-zebra-styles": {
+              "type": "boolean",
+              "description": "true to add useZebraStyles striping.",
+              "default": false
+            },
+            "with-header": {
+              "type": "string"
+            },
+            "with-row-ai-labels": {
+              "type": "boolean",
+              "description": "true if AI Labels are added in the rows",
+              "default": false
+            },
+            "with-row-slugs": {
+              "type": "boolean",
+              "description": "true if slugs are added in the rows",
+              "default": false
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "DropdownItem": {
+      "type": "object",
+      "description": "Dropdown item.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "DropdownItem"
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "`true` if this dropdown item should be disabled.",
+              "default": false
+            },
+            "size": {
+              "type": "string",
+              "description": "Dropdown size.",
+              "default": "md"
+            },
+            "value": {
+              "type": "string",
+              "description": "The `value` attribute that is set to the parent `<cds-dropdown>` when this dropdown item is selected."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "Dropdown": {
+      "type": "object",
+      "description": "Dropdown.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "Dropdown"
+            },
+            "aria-label": {
+              "type": "string",
+              "description": "'aria-label' of the ListBox component.\nSpecify a label to be read by screen readers on the container node"
+            },
+            "direction": {
+              "type": "string",
+              "description": "Specify the direction of the dropdown. Can be either top or bottom.",
+              "default": "bottom"
+            },
+            "autoalign": {
+              "type": "boolean",
+              "description": "Specify whether auto align functionality should be applied",
+              "default": false
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "`true` if this dropdown should be disabled.",
+              "default": false
+            },
+            "helper-text": {
+              "type": "string",
+              "description": "The helper text."
+            },
+            "hide-label": {
+              "type": "boolean",
+              "description": "Specify whether the title text should be hidden or not",
+              "default": false
+            },
+            "invalid-text": {
+              "type": "string",
+              "description": "Message which is displayed if the value is invalid."
+            },
+            "title-text": {
+              "type": "string",
+              "description": "Provide the title text that will be read by a screen reader when visiting this control"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name for the dropdown in the `FormData`"
+            },
+            "open": {
+              "type": "boolean",
+              "description": "`true` if this dropdown should be open.",
+              "default": false
+            },
+            "read-only": {
+              "type": "boolean",
+              "description": "Whether or not the Dropdown is readonly",
+              "default": false
+            },
+            "isFluid": {
+              "type": "boolean",
+              "description": "Specify whether the dropdown is fluid or not",
+              "default": false
+            },
+            "size": {
+              "type": "string",
+              "description": "Dropdown size.",
+              "default": "md"
+            },
+            "toggle-label-closed": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the UI indicating the closed state."
+            },
+            "toggle-label-open": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the UI indicating the open state."
+            },
+            "label": {
+              "type": "string",
+              "description": "Generic label that will be used as the textual representation of what this field is for"
+            },
+            "type": {
+              "type": "string",
+              "description": "`true` if this dropdown should use the inline UI variant."
+            },
+            "warn": {
+              "type": "boolean",
+              "description": "Specify whether the control is currently in warning state",
+              "default": false
+            },
+            "warn-text": {
+              "type": "string",
+              "description": "Provide the text that is displayed when the control is in warning state"
+            },
+            "invalid": {
+              "type": "boolean",
+              "description": "`true` to show the UI of the invalid state.",
+              "default": false
+            },
+            "required": {
+              "type": "boolean",
+              "description": "`true` if the value is required.",
+              "default": false
+            },
+            "required-validity-message": {
+              "type": "string",
+              "description": "The special validity message for `required`.",
+              "default": "Please fill out this field."
+            },
+            "validity-message": {
+              "type": "string",
+              "description": "The validity message."
+            },
+            "value": {
+              "type": "string",
+              "description": "The value of the selected item."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "Column": {
+      "type": "object",
+      "description": "The column component.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "Column"
+            },
+            "sm": {
+              "type": [
+                "number",
+                "string"
+              ],
+              "description": "Specify column size\nKeys sm, md, lg, xlg, max\n\nValues\n- N, P, { span:N start:S}, { start: S, end: E}\nN = number\nP = percentage\nS = Start column\nE = End column (does not reach e.g. start 1 end 3 is same as start 1 span 2)"
+            },
+            "md": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "lg": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "xlg": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "max": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "span": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "Grid": {
+      "type": "object",
+      "description": "The grid component.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "Grid"
+            },
+            "align": {
+              "type": "string",
+              "description": "Specify grid alignment. Default is center"
+            },
+            "condensed": {
+              "type": "boolean",
+              "description": "Collapse the gutter to 1px. Useful for fluid layouts.\nRows have 1px of margin between them to match gutter.",
+              "default": false
+            },
+            "narrow": {
+              "type": "boolean",
+              "description": "Container hangs 16px into the gutter. Useful for\ntypographic alignment with and without containers.",
+              "default": false
+            },
+            "full-width": {
+              "type": "boolean",
+              "description": "Remove the default max width that the grid has set",
+              "default": false
+            },
+            "with-row-gap": {
+              "type": "boolean",
+              "description": "Add a row gap to the grid that matches the current gutter size.\nThis is useful when you want consistent vertical spacing between rows.",
+              "default": false
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "Link": {
+      "type": "object",
+      "description": "Link.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "Link"
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "`true` if the link should be disabled.",
+              "default": false
+            },
+            "download": {
+              "type": "string",
+              "description": "The default file name."
+            },
+            "href": {
+              "type": "string",
+              "description": "Link `href`."
+            },
+            "hreflang": {
+              "type": "string",
+              "description": "The language of what `href` points to."
+            },
+            "inline": {
+              "type": "boolean",
+              "description": "`true` if the link should be inline.",
+              "default": false
+            },
+            "link-role": {
+              "type": "string",
+              "description": "The a11y role for `<a>`."
+            },
+            "ping": {
+              "type": "string",
+              "description": "URLs to ping."
+            },
+            "rel": {
+              "type": "string",
+              "description": "The link type."
+            },
+            "size": {
+              "type": "string",
+              "description": "Link size.",
+              "default": "MEDIUM"
+            },
+            "target": {
+              "type": "string",
+              "description": "The link target."
+            },
+            "type": {
+              "type": "string",
+              "description": "MIME type of the `target`."
+            },
+            "visited": {
+              "type": "boolean",
+              "description": "When enabled, applies Carbon's visited-link styles to browser-controlled :visited link state.",
+              "default": false
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "MultiSelectItem": {
+      "type": "object",
+      "description": "Multi select item.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "MultiSelectItem"
+            },
+            "filtered": {
+              "type": "string",
+              "description": "The property to hide when item is filtered from input"
+            },
+            "is-select-all": {
+              "type": "boolean",
+              "description": "Marks this item as the “select all” item.",
+              "default": false
+            },
+            "indeterminate": {
+              "type": "boolean",
+              "description": "When `true`, renders the checkbox in its indeterminate state.",
+              "default": false
+            },
+            "selection-name": {
+              "type": "string",
+              "description": "The `name` attribute for the `<input>` for selection."
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "`true` if this dropdown item should be disabled.",
+              "default": false
+            },
+            "size": {
+              "type": "string",
+              "description": "Dropdown size.",
+              "default": "md"
+            },
+            "value": {
+              "type": "string",
+              "description": "The `value` attribute that is set to the parent `<cds-dropdown>` when this dropdown item is selected."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "MultiSelect": {
+      "type": "object",
+      "description": "Multi select.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "MultiSelect"
+            },
+            "filterable": {
+              "type": "string"
+            },
+            "autocomplete": {
+              "type": "string",
+              "description": "The native `autocomplete` attribute for the filterable input.",
+              "default": "off"
+            },
+            "clear-selection-label": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the icon to clear selection."
+            },
+            "clear-selection-description": {
+              "type": "string",
+              "description": "Specify the text that should be read for screen readers that describes total items selected",
+              "default": "Total items selected: "
+            },
+            "clear-selection-text": {
+              "type": "string",
+              "description": "Specify the text that should be read for screen readers to clear selection.",
+              "default": "To clear selection, press Delete or Backspace."
+            },
+            "locale": {
+              "type": "string",
+              "description": "Specify the locale of the control. Used for the default compareItems used for sorting the list of items in the control.",
+              "default": "en"
+            },
+            "select-all": {
+              "type": "boolean",
+              "description": "Enables rendering of a “Select all” multi-select-item",
+              "default": false
+            },
+            "selection-feedback": {
+              "type": "string",
+              "description": "Specify feedback (mode) of the selection.\n`top`: selected item jumps to top\n`fixed`: selected item stays at it's position\n`top-after-reopen`: selected item jump to top after reopen dropdown",
+              "default": "top-after-reopen"
+            },
+            "aria-label": {
+              "type": "string",
+              "description": "'aria-label' of the ListBox component.\nSpecify a label to be read by screen readers on the container node"
+            },
+            "direction": {
+              "type": "string",
+              "description": "Specify the direction of the dropdown. Can be either top or bottom.",
+              "default": "bottom"
+            },
+            "autoalign": {
+              "type": "boolean",
+              "description": "Specify whether auto align functionality should be applied",
+              "default": false
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "`true` if this dropdown should be disabled.",
+              "default": false
+            },
+            "helper-text": {
+              "type": "string",
+              "description": "The helper text."
+            },
+            "hide-label": {
+              "type": "boolean",
+              "description": "Specify whether the title text should be hidden or not",
+              "default": false
+            },
+            "invalid-text": {
+              "type": "string",
+              "description": "Message which is displayed if the value is invalid."
+            },
+            "title-text": {
+              "type": "string",
+              "description": "Provide the title text that will be read by a screen reader when visiting this control"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name for the dropdown in the `FormData`"
+            },
+            "open": {
+              "type": "boolean",
+              "description": "`true` if this dropdown should be open.",
+              "default": false
+            },
+            "read-only": {
+              "type": "boolean",
+              "description": "Whether or not the Dropdown is readonly",
+              "default": false
+            },
+            "isFluid": {
+              "type": "boolean",
+              "description": "Specify whether the dropdown is fluid or not",
+              "default": false
+            },
+            "size": {
+              "type": "string",
+              "description": "Dropdown size.",
+              "default": "md"
+            },
+            "toggle-label-closed": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the UI indicating the closed state."
+            },
+            "toggle-label-open": {
+              "type": "string",
+              "description": "The `aria-label` attribute for the UI indicating the open state."
+            },
+            "label": {
+              "type": "string",
+              "description": "Generic label that will be used as the textual representation of what this field is for"
+            },
+            "type": {
+              "type": "string",
+              "description": "`true` if this dropdown should use the inline UI variant."
+            },
+            "warn": {
+              "type": "boolean",
+              "description": "Specify whether the control is currently in warning state",
+              "default": false
+            },
+            "warn-text": {
+              "type": "string",
+              "description": "Provide the text that is displayed when the control is in warning state"
+            },
+            "invalid": {
+              "type": "boolean",
+              "description": "`true` to show the UI of the invalid state.",
+              "default": false
+            },
+            "required": {
+              "type": "boolean",
+              "description": "`true` if the value is required.",
+              "default": false
+            },
+            "required-validity-message": {
+              "type": "string",
+              "description": "The special validity message for `required`.",
+              "default": "Please fill out this field."
+            },
+            "validity-message": {
+              "type": "string",
+              "description": "The validity message."
+            },
+            "value": {
+              "type": "string",
+              "description": "The value of the selected item."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "Stack": {
+      "type": "object",
+      "description": "The Stack component is a useful layout utility in a component-based model.\nThis allows components to not use margin and instead delegate the\nresponsibility of positioning and layout to parent components.\n\nIn the case of the Stack component, it uses the spacing scale from the\nDesign Language in order to determine how much space there should be between\nitems rendered by the Stack component. It also supports a custom `gap` prop\nwhich will allow a user to provide a custom value for the gap of the layout.\n\nThis component supports both horizontal and vertical orientations.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "Stack"
+            },
+            "orientation": {
+              "type": "string",
+              "description": "Specify the orientation of them items in the Stack",
+              "default": "vertical"
+            },
+            "gap": {
+              "type": [
+                "number",
+                "string"
+              ],
+              "description": "Provide either a custom value or a step from the spacing scale to be used\nas the gap in the layout"
+            },
+            "use-custom-gap-value": {
+              "type": "boolean",
+              "description": "Turn on when passing in custom value to 'gap' attribute (ie. gap=\"2rem\")",
+              "default": false
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "StructuredListBody": {
+      "type": "object",
+      "description": "Structured list body.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "StructuredListBody"
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "StructuredListCell": {
+      "type": "object",
+      "description": "Structured list cell.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "StructuredListCell"
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "StructuredListHead": {
+      "type": "object",
+      "description": "Structured list header.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "StructuredListHead"
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "StructuredListHeaderCell": {
+      "type": "object",
+      "description": "Structured list header cell.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "StructuredListHeaderCell"
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "StructuredListHeaderRow": {
+      "type": "object",
+      "description": "Structured list header row.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "StructuredListHeaderRow"
+            },
+            "selection-name": {
+              "type": "string",
+              "description": "The `name` attribute for the `<input>` for selection.\nIf present, this structured list header row will show its selectable version of the UI."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "StructuredListRow": {
+      "type": "object",
+      "description": "Structured list row.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "StructuredListRow"
+            },
+            "selected": {
+              "type": "boolean",
+              "description": "`true` if this structured list row should be selectable and selected.",
+              "default": false
+            },
+            "selection-name": {
+              "type": "string",
+              "description": "The `name` attribute for the `<input>` for selection.\nIf present, this structured list row will be a selectable one."
+            },
+            "selection-value": {
+              "type": "string",
+              "description": "The `value` attribute for the `<input>` for selection."
+            },
+            "selection-icon-title": {
+              "type": "string",
+              "description": "The content to put into the `<title>` attribute of the selection icon."
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "StructuredList": {
+      "type": "object",
+      "description": "Structured list wrapper.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "StructuredList"
+            },
+            "selection-name": {
+              "type": "string",
+              "description": "The `name` attribute for the `<input>` for selection.\nIf present, this structured list will be a selectable one."
+            },
+            "condensed": {
+              "type": "boolean",
+              "description": "Specify if structured list is condensed, default is false",
+              "default": false
+            },
+            "flush": {
+              "type": "boolean",
+              "description": "Specify if structured list is flush, default is false",
+              "default": false
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "Tile": {
+      "type": "object",
+      "description": "Basic tile.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "Tile"
+            },
+            "color-scheme": {
+              "type": "string",
+              "description": "The color scheme."
+            },
+            "has-rounded-corners": {
+              "type": "boolean",
+              "description": "Specify if the `Tile` component should be rendered with rounded corners.\nOnly valid when `ai-label` prop is present",
+              "default": false
+            },
+            "children": {
+              "$ref": "#/$defs/ChildList"
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional inline text content (use instead of children for leaf nodes)."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "BigNumber": {
+      "type": "object",
+      "description": "A large prominent metric display pairing a numeric value with a descriptive label. Renders using a cds-tile with Carbon typography tokens.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "BigNumber"
+            },
+            "value": {
+              "type": "number",
+              "description": "The main numeric value to display."
+            },
+            "total": {
+              "type": "number",
+              "description": "Optional denominator/total for fractional display."
+            },
+            "label": {
+              "type": "string",
+              "description": "Descriptive label shown below the number."
+            },
+            "size": {
+              "type": "string",
+              "enum": [
+                "default",
+                "lg"
+              ],
+              "default": "default"
+            },
+            "percentage": {
+              "type": "boolean",
+              "default": false
+            },
+            "trending": {
+              "type": "boolean",
+              "default": false
+            },
+            "loading": {
+              "type": "boolean",
+              "default": false
+            },
+            "fractionDigits": {
+              "type": "number",
+              "default": 1
+            },
+            "locale": {
+              "type": "string",
+              "default": "en-US"
+            }
+          },
+          "required": [
+            "component",
+            "value",
+            "label"
+          ]
+        }
+      ]
+    },
+    "Span": {
+      "type": "object",
+      "description": "A text element rendered with a Carbon type token (e.g., heading-03, body-compact-01).",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "Span"
+            },
+            "text": {
+              "type": "string",
+              "description": "The text to display."
+            },
+            "typeToken": {
+              "type": "string",
+              "description": "Carbon type token (e.g., heading-03, body-compact-01, label-01).",
+              "examples": [
+                "heading-01",
+                "heading-02",
+                "heading-03",
+                "body-compact-01",
+                "body-01",
+                "label-01",
+                "caption-01"
+              ]
+            }
+          },
+          "required": [
+            "component",
+            "text"
+          ]
+        }
+      ]
+    },
+    "DataTable": {
+      "type": "object",
+      "description": "A data table for displaying structured tabular data with optional toolbar and filtering.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "DataTable"
+            },
+            "size": {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ],
+              "default": "md"
+            },
+            "useZebraStyles": {
+              "type": "boolean",
+              "default": false
+            },
+            "stickyHeader": {
+              "type": "boolean",
+              "default": false
+            },
+            "title": {
+              "type": "string",
+              "description": "Optional table title."
+            },
+            "description": {
+              "type": "string",
+              "description": "Optional table description."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "DonutChart": {
+      "type": "object",
+      "description": "A donut/pie chart for visualising proportional data.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "DonutChart"
+            },
+            "title": {
+              "type": "string",
+              "description": "Chart title."
+            },
+            "height": {
+              "type": "string",
+              "description": "CSS height (e.g. \"400px\")."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "AreaChart": {
+      "type": "object",
+      "description": "An area/time-series chart for visualising trends over time.",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for this component instance."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "component": {
+              "const": "AreaChart"
+            },
+            "title": {
+              "type": "string",
+              "description": "Chart title."
+            },
+            "height": {
+              "type": "string",
+              "description": "CSS height (e.g. \"400px\")."
+            }
+          },
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "CatalogComponentCommon": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique component identifier."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "ChildList": {
+      "type": "array",
+      "description": "IDs of child components rendered inside this element.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Button"
+        },
+        {
+          "$ref": "#/components/ComboBoxItem"
+        },
+        {
+          "$ref": "#/components/ComboBox"
+        },
+        {
+          "$ref": "#/components/ContainedListItem"
+        },
+        {
+          "$ref": "#/components/ContainedList"
+        },
+        {
+          "$ref": "#/components/TableBody"
+        },
+        {
+          "$ref": "#/components/TableCell"
+        },
+        {
+          "$ref": "#/components/TableHead"
+        },
+        {
+          "$ref": "#/components/TableHeaderCell"
+        },
+        {
+          "$ref": "#/components/TableHeaderRow"
+        },
+        {
+          "$ref": "#/components/TableRow"
+        },
+        {
+          "$ref": "#/components/TableToolbarContent"
+        },
+        {
+          "$ref": "#/components/TableToolbarSearch"
+        },
+        {
+          "$ref": "#/components/TableToolbar"
+        },
+        {
+          "$ref": "#/components/Table"
+        },
+        {
+          "$ref": "#/components/DropdownItem"
+        },
+        {
+          "$ref": "#/components/Dropdown"
+        },
+        {
+          "$ref": "#/components/Column"
+        },
+        {
+          "$ref": "#/components/Grid"
+        },
+        {
+          "$ref": "#/components/Link"
+        },
+        {
+          "$ref": "#/components/MultiSelectItem"
+        },
+        {
+          "$ref": "#/components/MultiSelect"
+        },
+        {
+          "$ref": "#/components/Stack"
+        },
+        {
+          "$ref": "#/components/StructuredListBody"
+        },
+        {
+          "$ref": "#/components/StructuredListCell"
+        },
+        {
+          "$ref": "#/components/StructuredListHead"
+        },
+        {
+          "$ref": "#/components/StructuredListHeaderCell"
+        },
+        {
+          "$ref": "#/components/StructuredListHeaderRow"
+        },
+        {
+          "$ref": "#/components/StructuredListRow"
+        },
+        {
+          "$ref": "#/components/StructuredList"
+        },
+        {
+          "$ref": "#/components/Tile"
+        },
+        {
+          "$ref": "#/components/BigNumber"
+        },
+        {
+          "$ref": "#/components/Span"
+        },
+        {
+          "$ref": "#/components/DataTable"
+        },
+        {
+          "$ref": "#/components/DonutChart"
+        },
+        {
+          "$ref": "#/components/AreaChart"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "theme": {
+      "type": "object",
+      "description": "Optional theme parameters for the surface.",
+      "properties": {
+        "colorScheme": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "system"
+          ],
+          "default": "system"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

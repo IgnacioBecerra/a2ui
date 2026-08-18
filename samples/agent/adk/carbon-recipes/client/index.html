@@ -1,0 +1,990 @@
+<!doctype html>
+<!--
+  Carbon Recipes A2UI Demo Client
+  A minimal standalone chat client that connects to the carbon-recipes agent
+  and renders IBM Carbon Design System components from A2UI payloads.
+
+  No build step required — open directly in a browser while the agent runs.
+  Agent must be running at http://localhost:10005 (default).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carbon Recipes · A2UI Demo</title>
+
+    <!-- IBM Plex Sans (Carbon's default font) -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    />
+
+    <!-- Carbon Design Tokens (g10 theme) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@carbon/styles/css/styles.css"
+    />
+
+    <!-- @carbon/web-components — ESM build via esm.sh CDN -->
+    <script
+      type="module"
+      src="https://esm.sh/@carbon/web-components/es/index.js"
+    ></script>
+
+    <style>
+      /* ------------------------------------------------------------------ */
+      /* Base / Layout                                                        */
+      /* ------------------------------------------------------------------ */
+      :root {
+        --agent-url: "http://localhost:10005";
+        font-family: 'IBM Plex Sans', sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--cds-background, #f4f4f4);
+        color: var(--cds-text-primary, #161616);
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* App shell                                                            */
+      /* ------------------------------------------------------------------ */
+      #app-header {
+        background: var(--cds-layer-01, #fff);
+        border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      #app-header h1 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: 0.01em;
+      }
+
+      #app-header .subtitle {
+        font-size: 0.75rem;
+        color: var(--cds-text-secondary, #525252);
+      }
+
+      #main {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Sidebar — message history                                            */
+      /* ------------------------------------------------------------------ */
+      #sidebar {
+        width: 300px;
+        min-width: 220px;
+        max-width: 360px;
+        background: var(--cds-layer-01, #fff);
+        border-right: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      #sidebar-header {
+        padding: 16px 16px 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--cds-text-secondary, #525252);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        flex-shrink: 0;
+      }
+
+      #message-log {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0 8px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .msg-bubble {
+        padding: 8px 12px;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        word-break: break-word;
+      }
+
+      .msg-bubble.user {
+        background: var(--cds-layer-02, #e8e8e8);
+        align-self: flex-end;
+        max-width: 90%;
+      }
+
+      .msg-bubble.agent {
+        background: var(--cds-background-brand, #0f62fe);
+        color: #fff;
+        align-self: flex-start;
+        max-width: 90%;
+        font-size: 0.8rem;
+        opacity: 0.9;
+      }
+
+      .msg-bubble.agent.text-only {
+        background: var(--cds-layer-accent-01, #d0e2ff);
+        color: var(--cds-text-primary, #161616);
+      }
+
+      .msg-bubble.working {
+        background: transparent;
+        color: var(--cds-text-secondary, #525252);
+        font-style: italic;
+        font-size: 0.8rem;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Input bar                                                            */
+      /* ------------------------------------------------------------------ */
+      #input-area {
+        padding: 12px 16px;
+        background: var(--cds-layer-01, #fff);
+        border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+        display: flex;
+        gap: 8px;
+        align-items: flex-end;
+        flex-shrink: 0;
+      }
+
+      #chat-input {
+        flex: 1;
+        border: 1px solid var(--cds-border-strong-01, #8d8d8d);
+        border-radius: 2px;
+        padding: 8px 12px;
+        font-family: inherit;
+        font-size: 0.875rem;
+        background: var(--cds-field-01, #f4f4f4);
+        color: var(--cds-text-primary, #161616);
+        resize: none;
+        min-height: 40px;
+        max-height: 120px;
+        overflow-y: auto;
+        line-height: 1.5;
+      }
+
+      #chat-input:focus {
+        outline: 2px solid var(--cds-focus, #0f62fe);
+        outline-offset: -2px;
+      }
+
+      #send-btn {
+        flex-shrink: 0;
+        min-width: 80px;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Content pane — rendered A2UI surfaces                               */
+      /* ------------------------------------------------------------------ */
+      #content-pane {
+        flex: 1;
+        overflow-y: auto;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        background: var(--cds-background, #f4f4f4);
+      }
+
+      #content-pane:empty::after {
+        content: 'Ask the agent something to see a Carbon dashboard here.\A\ATry: "Show me my latest transactions"';
+        white-space: pre;
+        display: block;
+        text-align: center;
+        color: var(--cds-text-secondary, #525252);
+        margin: auto;
+        font-size: 0.9rem;
+        line-height: 2;
+      }
+
+      .surface-container {
+        background: var(--cds-layer-01, #fff);
+        border: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+        padding: 16px;
+        border-radius: 2px;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Quick-action chips                                                   */
+      /* ------------------------------------------------------------------ */
+      #quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px 16px;
+        border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+        background: var(--cds-layer-01, #fff);
+        flex-shrink: 0;
+      }
+
+      .chip {
+        background: var(--cds-layer-02, #e8e8e8);
+        border: 1px solid var(--cds-border-subtle-02, #c6c6c6);
+        border-radius: 16px;
+        padding: 4px 12px;
+        font-size: 0.75rem;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.1s;
+        white-space: nowrap;
+        color: var(--cds-text-primary, #161616);
+      }
+
+      .chip:hover {
+        background: var(--cds-layer-hover-02, #d1d1d1);
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Carbon component overrides / custom BigNumber                       */
+      /* ------------------------------------------------------------------ */
+      .carbon-big-number {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 0;
+      }
+
+      .carbon-big-number .value {
+        font-size: 2.25rem;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--cds-text-primary, #161616);
+      }
+
+      .carbon-big-number .label {
+        font-size: 0.875rem;
+        color: var(--cds-text-secondary, #525252);
+      }
+
+      .carbon-big-number .fraction {
+        font-size: 0.75rem;
+        color: var(--cds-text-secondary, #525252);
+      }
+
+      /* Grid / column helpers */
+      .a2ui-grid {
+        display: grid;
+        grid-template-columns: repeat(16, 1fr);
+        gap: 16px;
+        width: 100%;
+      }
+
+      @media (max-width: 671px) {
+        .a2ui-col {
+          grid-column: span 4;
+        }
+      }
+
+      @media (min-width: 672px) and (max-width: 1055px) {
+        .a2ui-col[data-md="4"] { grid-column: span 4; }
+        .a2ui-col[data-md="8"] { grid-column: span 8; }
+      }
+
+      @media (min-width: 1056px) {
+        .a2ui-col[data-lg="4"]  { grid-column: span 4; }
+        .a2ui-col[data-lg="5"]  { grid-column: span 5; }
+        .a2ui-col[data-lg="6"]  { grid-column: span 6; }
+        .a2ui-col[data-lg="8"]  { grid-column: span 8; }
+        .a2ui-col[data-lg="10"] { grid-column: span 10; }
+        .a2ui-col[data-lg="16"] { grid-column: span 16; }
+      }
+
+      .a2ui-stack-horizontal {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .a2ui-stack-vertical {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Chart placeholders */
+      .chart-placeholder {
+        background: var(--cds-layer-02, #e8e8e8);
+        border: 1px dashed var(--cds-border-subtle-02, #c6c6c6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--cds-text-secondary, #525252);
+        font-size: 0.8rem;
+        border-radius: 2px;
+        min-height: 120px;
+      }
+
+      /* Status indicator */
+      #status-bar {
+        font-size: 0.7rem;
+        color: var(--cds-text-secondary, #525252);
+        padding: 4px 16px;
+        border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+        background: var(--cds-layer-01, #fff);
+        flex-shrink: 0;
+      }
+
+      #status-bar.error {
+        color: var(--cds-support-error, #da1e28);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header id="app-header">
+      <div>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="2" fill="#0f62fe" />
+          <text x="6" y="17" font-size="11" fill="#fff" font-family="monospace" font-weight="bold">A2</text>
+        </svg>
+      </div>
+      <div>
+        <h1>Carbon Recipes Demo</h1>
+        <div class="subtitle">A2UI + IBM Carbon Design System</div>
+      </div>
+      <div style="margin-left:auto;font-size:0.75rem;color:var(--cds-text-secondary)">
+        Agent: <span id="agent-url-label">http://localhost:10005</span>
+      </div>
+    </header>
+
+    <!-- Main layout -->
+    <div id="main">
+      <!-- Sidebar with message history -->
+      <aside id="sidebar">
+        <div id="sidebar-header">Conversation</div>
+        <div id="message-log"></div>
+
+        <!-- Quick actions -->
+        <div id="quick-actions">
+          <button class="chip" onclick="sendQuery('Show me my latest transactions')">Latest transactions</button>
+          <button class="chip" onclick="sendQuery('Give me a server health dashboard')">Server health</button>
+          <button class="chip" onclick="sendQuery('Show a metrics filter grid')">Filter metrics</button>
+          <button class="chip" onclick="sendQuery('Show conditional server insights')">Conditional insights</button>
+          <button class="chip" onclick="sendQuery('Show host list and incident summary')">Hosts &amp; incidents</button>
+          <button class="chip" onclick="sendQuery('Show the editor demo dashboard')">Editor demo</button>
+        </div>
+
+        <!-- Input area -->
+        <div id="input-area">
+          <textarea
+            id="chat-input"
+            placeholder="Ask about your data…"
+            rows="1"
+            onkeydown="handleKey(event)"
+          ></textarea>
+          <cds-button
+            id="send-btn"
+            kind="primary"
+            size="md"
+            onclick="handleSend()"
+          >Send</cds-button>
+        </div>
+
+        <div id="status-bar">Ready · v0.9.1</div>
+      </aside>
+
+      <!-- Content pane where A2UI surfaces render -->
+      <main id="content-pane"></main>
+    </div>
+
+    <script type="module">
+      // -----------------------------------------------------------------------
+      // Configuration
+      // -----------------------------------------------------------------------
+      const AGENT_BASE_URL = 'http://localhost:10005';
+      const A2UI_VERSION = 'v0.9.1';
+      const CATALOG_ID = 'https://a2ui.org/samples/carbon-recipes/catalog.json';
+
+      document.getElementById('agent-url-label').textContent = AGENT_BASE_URL;
+
+      // -----------------------------------------------------------------------
+      // A2A Client (minimal, no external dependencies)
+      // -----------------------------------------------------------------------
+      let sessionId = crypto.randomUUID();
+
+      async function sendA2AMessage(text) {
+        const payload = {
+          jsonrpc: '2.0',
+          id: crypto.randomUUID(),
+          method: 'message/stream',
+          params: {
+            message: {
+              role: 'user',
+              kind: 'message',
+              parts: [
+                { kind: 'text', text },
+              ],
+              extensions: [
+                `https://a2ui.org/a2a-extension/a2ui/v${A2UI_VERSION.replace('v', '')}`,
+              ],
+              messageId: crypto.randomUUID(),
+            },
+            configuration: {
+              acceptedOutputModes: ['text/plain'],
+            },
+            metadata: {
+              contextId: sessionId,
+            },
+          },
+        };
+
+        const resp = await fetch(`${AGENT_BASE_URL}/`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'text/event-stream',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status} ${resp.statusText}`);
+        }
+
+        return resp;
+      }
+
+      // -----------------------------------------------------------------------
+      // Surface registry  (surfaceId → { components, dataModel })
+      // -----------------------------------------------------------------------
+      const surfaces = {};
+
+      function getOrCreateSurface(surfaceId) {
+        if (!surfaces[surfaceId]) {
+          surfaces[surfaceId] = { components: {}, dataModel: {}, rootId: null };
+        }
+        return surfaces[surfaceId];
+      }
+
+      // -----------------------------------------------------------------------
+      // Process A2UI messages
+      // -----------------------------------------------------------------------
+      function processA2uiMessage(msg) {
+        if (msg.createSurface) {
+          const { surfaceId } = msg.createSurface;
+          surfaces[surfaceId] = { components: {}, dataModel: {}, rootId: null };
+        } else if (msg.updateComponents) {
+          const { surfaceId, components } = msg.updateComponents;
+          const surface = getOrCreateSurface(surfaceId);
+          for (const comp of components) {
+            surface.components[comp.id] = comp;
+          }
+          // First component is root (A2UI ordering guarantee)
+          if (components.length > 0 && !surface.rootId) {
+            surface.rootId = components[0].id;
+          }
+          renderSurface(surfaceId);
+        } else if (msg.updateDataModel) {
+          const { surfaceId, path, value } = msg.updateDataModel;
+          const surface = getOrCreateSurface(surfaceId);
+          if (!path || path === '/' || path === '') {
+            Object.assign(surface.dataModel, value);
+          } else {
+            // Simple path setter: /key or /key/subkey
+            const parts = path.replace(/^\//, '').split('/').filter(Boolean);
+            let obj = surface.dataModel;
+            for (let i = 0; i < parts.length - 1; i++) {
+              if (!obj[parts[i]]) obj[parts[i]] = {};
+              obj = obj[parts[i]];
+            }
+            if (parts.length > 0) obj[parts[parts.length - 1]] = value;
+          }
+          renderSurface(surfaceId);
+        } else if (msg.deleteSurface) {
+          const { surfaceId } = msg.deleteSurface;
+          delete surfaces[surfaceId];
+          const el = document.getElementById(`surface-${surfaceId}`);
+          if (el) el.remove();
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Resolve a DynamicString (literal or {path}) against a data context
+      // -----------------------------------------------------------------------
+      function resolve(dynStr, ctx) {
+        if (dynStr == null) return '';
+        if (typeof dynStr === 'string') return dynStr;
+        if (typeof dynStr === 'number' || typeof dynStr === 'boolean') return String(dynStr);
+        if (dynStr.path) {
+          const parts = dynStr.path.replace(/^\//, '').split('/').filter(Boolean);
+          let val = ctx;
+          for (const p of parts) val = val?.[p];
+          return val != null ? String(val) : '';
+        }
+        return '';
+      }
+
+      // -----------------------------------------------------------------------
+      // Render a component tree to DOM
+      // -----------------------------------------------------------------------
+      function renderComponent(compId, components, dataModel) {
+        const comp = components[compId];
+        if (!comp) return null;
+
+        const { component, children } = comp;
+
+        switch (component) {
+          case 'Grid': {
+            const el = document.createElement('div');
+            el.className = 'a2ui-grid';
+            if (comp['full-width']) el.style.width = '100%';
+            for (const cid of children ?? []) {
+              const child = renderComponent(cid, components, dataModel);
+              if (child) el.appendChild(child);
+            }
+            return el;
+          }
+
+          case 'Column': {
+            const el = document.createElement('div');
+            el.className = 'a2ui-col';
+            if (comp.sm) el.setAttribute('data-sm', comp.sm);
+            if (comp.md) el.setAttribute('data-md', comp.md);
+            if (comp.lg) el.setAttribute('data-lg', comp.lg);
+            el.style.gridColumn = `span ${comp.lg ?? 4}`;
+            for (const cid of children ?? []) {
+              const child = renderComponent(cid, components, dataModel);
+              if (child) el.appendChild(child);
+            }
+            return el;
+          }
+
+          case 'Stack': {
+            const el = document.createElement('div');
+            const orient = comp.orientation === 'horizontal' ? 'a2ui-stack-horizontal' : 'a2ui-stack-vertical';
+            el.className = orient;
+            if (comp.gap) {
+              const gapPx = Number(comp.gap) * 4;
+              el.style.gap = `${gapPx}px`;
+            }
+            for (const cid of children ?? []) {
+              const child = renderComponent(cid, components, dataModel);
+              if (child) el.appendChild(child);
+            }
+            return el;
+          }
+
+          case 'Tile': {
+            const el = document.createElement('cds-tile');
+            for (const cid of children ?? []) {
+              const child = renderComponent(cid, components, dataModel);
+              if (child) el.appendChild(child);
+            }
+            return el;
+          }
+
+          case 'Span': {
+            const el = document.createElement('span');
+            el.textContent = comp.text ?? '';
+            if (comp.typeToken) {
+              // Map Carbon type token → approximate CSS class / style
+              const tokenStyleMap = {
+                'heading-01': 'font-size:0.875rem;font-weight:600;line-height:1.29',
+                'heading-02': 'font-size:1rem;font-weight:600;line-height:1.375',
+                'heading-03': 'font-size:1.25rem;font-weight:400;line-height:1.4',
+                'body-01': 'font-size:0.875rem;font-weight:400;line-height:1.43',
+                'body-compact-01': 'font-size:0.875rem;font-weight:400;line-height:1.29',
+                'label-01': 'font-size:0.75rem;font-weight:400;line-height:1.33',
+                'caption-01': 'font-size:0.75rem;font-weight:400;line-height:1.33;color:var(--cds-text-secondary)',
+              };
+              const s = tokenStyleMap[comp.typeToken];
+              if (s) el.setAttribute('style', s);
+            }
+            return el;
+          }
+
+          case 'BigNumber': {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'carbon-big-number';
+            const v = comp.value ?? 0;
+            const total = comp.total;
+            const digits = comp.fractionDigits ?? 1;
+            const locale = comp.locale ?? 'en-US';
+
+            const valueEl = document.createElement('div');
+            valueEl.className = 'value';
+            valueEl.textContent = Number(v).toLocaleString(locale, {
+              minimumFractionDigits: digits,
+              maximumFractionDigits: digits,
+            });
+
+            const labelEl = document.createElement('div');
+            labelEl.className = 'label';
+            labelEl.textContent = comp.label ?? '';
+
+            wrapper.appendChild(valueEl);
+            wrapper.appendChild(labelEl);
+
+            if (total != null) {
+              const fracEl = document.createElement('div');
+              fracEl.className = 'fraction';
+              fracEl.textContent = `of ${total}`;
+              wrapper.appendChild(fracEl);
+            }
+            return wrapper;
+          }
+
+          case 'Link': {
+            const el = document.createElement('cds-link');
+            el.setAttribute('href', comp.href ?? '#');
+            if (comp.disabled) el.setAttribute('disabled', '');
+            el.textContent = comp.text ?? '';
+            return el;
+          }
+
+          case 'ContainedList': {
+            // Use a native div/ul structure — cds-contained-list doesn't reliably
+            // render JS-appended slotted children without a full web component upgrade cycle.
+            const wrapper = document.createElement('div');
+            wrapper.style.cssText = 'border:1px solid var(--cds-border-subtle-01,#e0e0e0);border-radius:2px;overflow:hidden';
+
+            if (comp.label) {
+              const header = document.createElement('div');
+              header.style.cssText = 'padding:8px 16px;font-size:0.75rem;font-weight:600;color:var(--cds-text-secondary,#525252);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--cds-border-subtle-01,#e0e0e0);background:var(--cds-layer-accent-01,#e8e8e8)';
+              header.textContent = comp.label;
+              wrapper.appendChild(header);
+            }
+
+            const ul = document.createElement('ul');
+            ul.style.cssText = 'margin:0;padding:0;list-style:none';
+
+            const items = dataModel[comp.label ?? ''];
+            if (Array.isArray(items) && items.length > 0) {
+              for (const item of items.slice(0, 5)) {
+                const li = document.createElement('li');
+                li.style.cssText = 'padding:11px 16px;font-size:0.875rem;border-bottom:1px solid var(--cds-border-subtle-01,#e0e0e0);color:var(--cds-text-primary,#161616)';
+                if (typeof item === 'string') {
+                  li.textContent = item;
+                } else if (item && typeof item === 'object') {
+                  // Object with title/description — render as two-line item
+                  if (item.title) {
+                    const t = document.createElement('div');
+                    t.style.cssText = 'font-weight:500';
+                    t.textContent = item.title;
+                    li.appendChild(t);
+                  }
+                  if (item.description) {
+                    const d = document.createElement('div');
+                    d.style.cssText = 'font-size:0.75rem;color:var(--cds-text-secondary,#525252);margin-top:2px';
+                    d.textContent = item.description;
+                    li.appendChild(d);
+                  }
+                  if (!item.title && !item.description) {
+                    li.textContent = JSON.stringify(item);
+                  }
+                } else {
+                  li.textContent = String(item);
+                }
+                ul.appendChild(li);
+              }
+            } else {
+              const li = document.createElement('li');
+              li.style.cssText = 'padding:11px 16px;font-size:0.875rem;color:var(--cds-text-secondary,#525252);font-style:italic';
+              li.textContent = '— No items —';
+              ul.appendChild(li);
+            }
+
+            wrapper.appendChild(ul);
+            return wrapper;
+          }
+
+          case 'StructuredList': {
+            const el = document.createElement('cds-structured-list');
+            if (comp['selection-name']) el.setAttribute('selection-name', comp['selection-name']);
+            if (comp.flush) el.setAttribute('flush', '');
+            // Placeholder rows
+            const body = document.createElement('cds-structured-list-body');
+            const row = document.createElement('cds-structured-list-row');
+            const cell = document.createElement('cds-structured-list-cell');
+            cell.textContent = 'No data';
+            row.appendChild(cell);
+            body.appendChild(row);
+            el.appendChild(body);
+            return el;
+          }
+
+          case 'DataTable': {
+            const wrapper = document.createElement('div');
+            wrapper.style.overflowX = 'auto';
+            const table = document.createElement('cds-table');
+            if (comp.size) table.setAttribute('size', comp.size);
+
+            const head = document.createElement('cds-table-head');
+            const headerRow = document.createElement('cds-table-header-row');
+            ['Name', 'Value', 'Status'].forEach((h) => {
+              const th = document.createElement('cds-table-header-cell');
+              th.textContent = h;
+              headerRow.appendChild(th);
+            });
+            head.appendChild(headerRow);
+
+            const body = document.createElement('cds-table-body');
+            [['—', '—', '—']].forEach((rowData) => {
+              const tr = document.createElement('cds-table-row');
+              rowData.forEach((cell) => {
+                const td = document.createElement('cds-table-cell');
+                td.textContent = cell;
+                tr.appendChild(td);
+              });
+              body.appendChild(tr);
+            });
+
+            table.appendChild(head);
+            table.appendChild(body);
+            wrapper.appendChild(table);
+            return wrapper;
+          }
+
+          case 'Dropdown': {
+            const el = document.createElement('cds-dropdown');
+            if (comp['title-text']) el.setAttribute('title-text', comp['title-text']);
+            if (comp.label) el.setAttribute('label', comp.label);
+            if (comp.size) el.setAttribute('size', comp.size);
+            const item = document.createElement('cds-dropdown-item');
+            item.setAttribute('value', 'placeholder');
+            item.textContent = comp.label ?? 'Select…';
+            el.appendChild(item);
+            return el;
+          }
+
+          case 'ComboBox': {
+            const el = document.createElement('cds-combo-box');
+            if (comp['title-text']) el.setAttribute('title-text', comp['title-text']);
+            if (comp.placeholder) el.setAttribute('placeholder', comp.placeholder);
+            if (comp.size) el.setAttribute('size', comp.size);
+            return el;
+          }
+
+          case 'MultiSelect': {
+            const el = document.createElement('cds-multi-select');
+            if (comp['title-text']) el.setAttribute('title-text', comp['title-text']);
+            if (comp.label) el.setAttribute('label', comp.label);
+            if (comp.size) el.setAttribute('size', comp.size);
+            ['CPU Usage', 'Memory Usage', 'Disk I/O'].forEach((opt) => {
+              const item = document.createElement('cds-multi-select-item');
+              item.setAttribute('value', opt);
+              item.textContent = opt;
+              el.appendChild(item);
+            });
+            return el;
+          }
+
+          default: {
+            // Chart placeholders + any unknown component
+            if (component && component.endsWith('Chart')) {
+              const el = document.createElement('div');
+              el.className = 'chart-placeholder';
+              el.style.height = comp.height ?? '200px';
+              el.textContent = `📊 ${comp.title ?? component}`;
+              return el;
+            }
+            // Generic passthrough
+            const el = document.createElement('div');
+            el.textContent = `[${component}]`;
+            for (const cid of children ?? []) {
+              const child = renderComponent(cid, components, dataModel);
+              if (child) el.appendChild(child);
+            }
+            return el;
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Render / re-render a full surface
+      // -----------------------------------------------------------------------
+      function renderSurface(surfaceId) {
+        const surface = surfaces[surfaceId];
+        if (!surface?.rootId) return;
+
+        let container = document.getElementById(`surface-${surfaceId}`);
+        if (!container) {
+          container = document.createElement('div');
+          container.id = `surface-${surfaceId}`;
+          container.className = 'surface-container';
+          document.getElementById('content-pane').appendChild(container);
+        }
+        container.innerHTML = '';
+
+        const dom = renderComponent(
+          surface.rootId,
+          surface.components,
+          surface.dataModel
+        );
+        if (dom) container.appendChild(dom);
+      }
+
+      // -----------------------------------------------------------------------
+      // SSE stream processing
+      // -----------------------------------------------------------------------
+      async function processStream(response) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let hasRenderedUI = false;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          const lines = buffer.split('\n');
+          buffer = lines.pop() ?? '';
+
+          for (const line of lines) {
+            if (!line.startsWith('data:')) continue;
+            const dataStr = line.slice(5).trim();
+            if (!dataStr || dataStr === '[DONE]') continue;
+
+            let event;
+            try {
+              event = JSON.parse(dataStr);
+            } catch {
+              continue;
+            }
+
+            const result = event.result;
+            if (!result) continue;
+
+            // Extract A2UI data parts from the message.
+            // A2A SSE parts use `kind: 'text'` or `kind: 'data'`.
+            const msgParts =
+              result.status?.message?.parts ??
+              result.artifact?.parts ??
+              [];
+
+            for (const part of msgParts) {
+              if (part.kind === 'data' || (part.data && !part.text)) {
+                // Each DataPart.data IS one A2UI message object (has .version key)
+                const data = part.data ?? {};
+                if (data.version) {
+                  processA2uiMessage(data);
+                  hasRenderedUI = true;
+                }
+                // metadata / capability parts (no .version) are silently ignored
+              } else if (part.kind === 'text' || part.text) {
+                const trimmed = (part.text ?? '').trim();
+                if (trimmed.length > 3 && !trimmed.startsWith('<a2ui-json>')) {
+                  appendMessage('agent', trimmed, 'text-only');
+                }
+              }
+            }
+          }
+        }
+        return hasRenderedUI;
+      }
+
+      // -----------------------------------------------------------------------
+      // UI helpers
+      // -----------------------------------------------------------------------
+      function appendMessage(role, text, extraClass = '') {
+        const log = document.getElementById('message-log');
+        const el = document.createElement('div');
+        el.className = `msg-bubble ${role} ${extraClass}`.trim();
+        el.textContent = text;
+        log.appendChild(el);
+        log.scrollTop = log.scrollHeight;
+        return el;
+      }
+
+      function setStatus(text, isError = false) {
+        const bar = document.getElementById('status-bar');
+        bar.textContent = text;
+        bar.className = isError ? 'error' : '';
+      }
+
+      // -----------------------------------------------------------------------
+      // Send a query
+      // -----------------------------------------------------------------------
+      window.sendQuery = async function (text) {
+        document.getElementById('chat-input').value = text;
+        await handleSend();
+      };
+
+      window.handleKey = function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          handleSend();
+        }
+      };
+
+      window.handleSend = async function () {
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+
+        appendMessage('user', text);
+        const working = appendMessage('', 'Thinking…', 'working');
+        setStatus('Sending…');
+
+        const sendBtn = document.getElementById('send-btn');
+        sendBtn.setAttribute('disabled', '');
+
+        try {
+          const resp = await sendA2AMessage(text);
+          working.remove();
+          setStatus('Streaming…');
+          const rendered = await processStream(resp);
+          setStatus(rendered ? 'Done · Carbon components rendered' : 'Done · text response');
+        } catch (err) {
+          working.remove();
+          appendMessage('agent', `Error: ${err.message}`, 'text-only');
+          setStatus(`Error: ${err.message}`, true);
+          console.error(err);
+        } finally {
+          sendBtn.removeAttribute('disabled');
+        }
+      };
+
+      // -----------------------------------------------------------------------
+      // Initial status check
+      // -----------------------------------------------------------------------
+      (async () => {
+        try {
+          const r = await fetch(`${AGENT_BASE_URL}/.well-known/agent-card.json`);
+          if (r.ok) {
+            const card = await r.json();
+            setStatus(`Connected · ${card.name ?? 'Agent'}`);
+          } else {
+            setStatus(`Agent not reachable at ${AGENT_BASE_URL} (HTTP ${r.status})`, true);
+          }
+        } catch {
+          setStatus(`Cannot connect to agent at ${AGENT_BASE_URL} — is it running?`, true);
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "version": "v0.9.1",
+    "createSurface": {
+      "surfaceId": "selectors-grid",
+      "catalogId": "https://a2ui.org/samples/carbon-recipes/catalog.json"
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateComponents": {
+      "surfaceId": "selectors-grid",
+      "components": [
+        {
+          "id": "element-1782497850552-awfhp3he5",
+          "component": "Grid",
+          "full-width": true,
+          "children": [
+            "element-1782497872598-4cyjhpu0n",
+            "element-1782497875370-cna7n79ct",
+            "element-1782497878160-w4zj9rv6r",
+            "element-1782497880803-xlzm0baf4"
+          ]
+        },
+        {
+          "id": "element-1782497872598-4cyjhpu0n",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 5,
+          "children": [
+            "element-1782497913806-exlmybqp1"
+          ]
+        },
+        {
+          "id": "element-1782497875370-cna7n79ct",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 5,
+          "children": [
+            "element-1782497982901-0k94a7dem"
+          ]
+        },
+        {
+          "id": "element-1782497878160-w4zj9rv6r",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 6,
+          "children": [
+            "element-1782498564239-14b7pa144"
+          ]
+        },
+        {
+          "id": "element-1782497880803-xlzm0baf4",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 16,
+          "children": [
+            "element-1782498995247-unw8qmpv1"
+          ]
+        },
+        {
+          "id": "element-1782497913806-exlmybqp1",
+          "component": "Tile",
+          "children": [
+            "element-1782497920391-axrz30rl0"
+          ]
+        },
+        {
+          "id": "element-1782497982901-0k94a7dem",
+          "component": "Tile",
+          "children": [
+            "element-1782498470981-5ox51zj7y"
+          ]
+        },
+        {
+          "id": "element-1782498564239-14b7pa144",
+          "component": "Tile",
+          "children": [
+            "element-1782498795026-m5f3nuc9h"
+          ]
+        },
+        {
+          "id": "element-1782498995247-unw8qmpv1",
+          "component": "Tile",
+          "children": [
+            "element-1782499021793-z0t7id93c"
+          ]
+        },
+        {
+          "id": "element-1782497920391-axrz30rl0",
+          "component": "Dropdown",
+          "title-text": "Region",
+          "label": "Select a region",
+          "size": "md"
+        },
+        {
+          "id": "element-1782498470981-5ox51zj7y",
+          "component": "ComboBox",
+          "title-text": "Host",
+          "placeholder": "Search hosts...",
+          "size": "md"
+        },
+        {
+          "id": "element-1782498795026-m5f3nuc9h",
+          "component": "MultiSelect",
+          "title-text": "Filter metric labels",
+          "label": "Select labels...",
+          "size": "md"
+        },
+        {
+          "id": "element-1782499021793-z0t7id93c",
+          "component": "DataTable",
+          "size": "md"
+        }
+      ]
+    }
+  }
+]

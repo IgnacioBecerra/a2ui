@@ -1,0 +1,176 @@
+[
+  {
+    "version": "v0.9.1",
+    "createSurface": {
+      "surfaceId": "latest-transactions",
+      "catalogId": "https://a2ui.org/samples/carbon-recipes/catalog.json"
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateComponents": {
+      "surfaceId": "latest-transactions",
+      "components": [
+        {
+          "id": "element-1782328121486-e23guy0d7",
+          "component": "Grid",
+          "full-width": true,
+          "children": [
+            "element-1782328124279-dygi21dzk",
+            "element-1782328127087-pty5a7aqa",
+            "element-1782328129679-v86mcvc3y",
+            "element-1782328133613-wls4suz74",
+            "element-1782328136345-r2d8wmkls"
+          ]
+        },
+        {
+          "id": "element-1782328124279-dygi21dzk",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 16,
+          "children": [
+            "element-1782328155128-5a0il9plc"
+          ]
+        },
+        {
+          "id": "element-1782328127087-pty5a7aqa",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 8,
+          "children": [
+            "element-1782328177612-xs81gwb1b"
+          ]
+        },
+        {
+          "id": "element-1782328129679-v86mcvc3y",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 8,
+          "children": [
+            "element-1782328180979-q5yka5m8q"
+          ]
+        },
+        {
+          "id": "element-1782328133613-wls4suz74",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 16,
+          "children": [
+            "element-1782328198357-kwflt6ng7"
+          ]
+        },
+        {
+          "id": "element-1782328136345-r2d8wmkls",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 16,
+          "children": [
+            "element-1782329208880-bok3vq3wh"
+          ]
+        },
+        {
+          "id": "element-1782328155128-5a0il9plc",
+          "component": "Stack",
+          "gap": 5,
+          "orientation": "vertical",
+          "children": [
+            "element-1782328168362-a1locc6jl",
+            "element-1782328170953-dfnh7weza"
+          ]
+        },
+        {
+          "id": "element-1782328177612-xs81gwb1b",
+          "component": "BigNumber",
+          "value": 2,
+          "total": 5,
+          "label": "Successful",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        },
+        {
+          "id": "element-1782328180979-q5yka5m8q",
+          "component": "BigNumber",
+          "value": 3,
+          "total": 5,
+          "label": "Failures",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        },
+        {
+          "id": "element-1782328198357-kwflt6ng7",
+          "component": "Stack",
+          "gap": 5,
+          "orientation": "horizontal",
+          "children": [
+            "element-1782328210224-x59osv8b4",
+            "element-1782328216841-3tp68ctmc"
+          ]
+        },
+        {
+          "id": "element-1782329208880-bok3vq3wh",
+          "component": "ContainedList",
+          "label": "Most recent errors",
+          "kind": "on-page",
+          "size": "lg"
+        },
+        {
+          "id": "element-1782328168362-a1locc6jl",
+          "component": "Span",
+          "text": "Latest transactions",
+          "typeToken": "heading-03"
+        },
+        {
+          "id": "element-1782328170953-dfnh7weza",
+          "component": "Span",
+          "text": "Based on 19th Mar, 2026 09:21:00 - 09:51:40",
+          "typeToken": "body-compact-01"
+        },
+        {
+          "id": "element-1782328210224-x59osv8b4",
+          "component": "Span",
+          "text": "Most recent errors",
+          "typeToken": "body-compact-01"
+        },
+        {
+          "id": "element-1782328216841-3tp68ctmc",
+          "component": "Link",
+          "text": "View all",
+          "href": "#"
+        }
+      ]
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateDataModel": {
+      "surfaceId": "latest-transactions",
+      "path": "/",
+      "value": {
+        "Successful": {
+          "value": 2,
+          "total": 5
+        },
+        "Failures": {
+          "value": 3,
+          "total": 5
+        },
+        "Most recent errors": []
+      }
+    }
+  }
+]

@@ -1,0 +1,160 @@
+[
+  {
+    "version": "v0.9.1",
+    "createSurface": {
+      "surfaceId": "latest-transaction",
+      "catalogId": "https://a2ui.org/samples/carbon-recipes/catalog.json"
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateComponents": {
+      "surfaceId": "latest-transaction",
+      "components": [
+        {
+          "id": "element-1782504659160-2uou3mtue",
+          "component": "Grid",
+          "full-width": true,
+          "children": [
+            "element-1782504661160-wswhaz8zb",
+            "element-1782504668577-irfujqcqn",
+            "element-1782504672702-biwvcaw2a",
+            "element-1782504847807-cjogwwxkn",
+            "element-1782505053723-6303sgwne"
+          ]
+        },
+        {
+          "id": "element-1782504661160-wswhaz8zb",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 16,
+          "children": [
+            "element-1782504686897-jnznfqep2"
+          ]
+        },
+        {
+          "id": "element-1782504668577-irfujqcqn",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 8,
+          "children": [
+            "element-1782504870981-3eyqy53mb"
+          ]
+        },
+        {
+          "id": "element-1782504672702-biwvcaw2a",
+          "component": "Column",
+          "sm": 4,
+          "md": 4,
+          "lg": 8,
+          "children": [
+            "element-1782504873163-ucrpcmsgd"
+          ]
+        },
+        {
+          "id": "element-1782504847807-cjogwwxkn",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 16,
+          "children": [
+            "element-1782505085981-9stcpefka"
+          ]
+        },
+        {
+          "id": "element-1782505053723-6303sgwne",
+          "component": "Column",
+          "sm": 4,
+          "md": 8,
+          "lg": 16,
+          "children": [
+            "element-1782505078288-dt573s8eo"
+          ]
+        },
+        {
+          "id": "element-1782504686897-jnznfqep2",
+          "component": "Stack",
+          "gap": 5,
+          "orientation": "vertical",
+          "children": [
+            "element-1782504691552-ljly35jkt",
+            "element-1782504701135-ah2h4fnxu"
+          ]
+        },
+        {
+          "id": "element-1782504870981-3eyqy53mb",
+          "component": "BigNumber",
+          "value": 2,
+          "total": 5,
+          "label": "Successful",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": false,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        },
+        {
+          "id": "element-1782504873163-ucrpcmsgd",
+          "component": "BigNumber",
+          "value": 3,
+          "total": 5,
+          "label": "Failures",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 0,
+          "locale": "en-US"
+        },
+        {
+          "id": "element-1782505085981-9stcpefka",
+          "component": "Link",
+          "text": "View all",
+          "href": "#"
+        },
+        {
+          "id": "element-1782505078288-dt573s8eo",
+          "component": "ContainedList",
+          "label": "Most recent errors",
+          "kind": "on-page",
+          "size": "lg"
+        },
+        {
+          "id": "element-1782504691552-ljly35jkt",
+          "component": "Span",
+          "text": "Latest transactions",
+          "typeToken": "body-compact-01"
+        },
+        {
+          "id": "element-1782504701135-ah2h4fnxu",
+          "component": "Span",
+          "text": "Based on 19th Mar, 2026 09:21:00 - 09:51:40",
+          "typeToken": "body-compact-01"
+        }
+      ]
+    }
+  },
+  {
+    "version": "v0.9.1",
+    "updateDataModel": {
+      "surfaceId": "latest-transaction",
+      "path": "/",
+      "value": {
+        "Successful": {
+          "value": 2,
+          "total": 5
+        },
+        "Failures": {
+          "value": 3,
+          "total": 5
+        },
+        "Most recent errors": []
+      }
+    }
+  }
+]

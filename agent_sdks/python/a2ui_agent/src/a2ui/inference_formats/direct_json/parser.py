@@ -117,9 +117,11 @@ class DirectJsonParser(Parser):
         Returns:
             A list of compiled A2UI message dictionaries.
         """
+        from a2ui.core.validating.validator import RELAXED_VALIDATION
+
         json_data = parse_and_fix(format_content)
         if self._validator:
-            self._validator.validate(json_data)
+            self._validator.validate(json_data, config=RELAXED_VALIDATION)
         return json_data
 
     @property
