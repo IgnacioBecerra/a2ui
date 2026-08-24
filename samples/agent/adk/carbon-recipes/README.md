@@ -1,74 +1,103 @@
 # Carbon Recipes A2UI Agent
 
-A minimal A2UI demo agent that renders IBM Carbon Design System UI components
-in response to natural-language requests about the included ai-recipes.
+A Carbon UI agent that uses **Bob** as the LLM layer. Bob calls `get_recipes`
+via its Local-Carbon-MCP config, generates contextual data, and returns A2UI
+v0.9.1 messages that the client renders as live IBM Carbon components.
 
-## What it does
+## Architecture
 
-The user types a request like **"Show me my latest transactions"** in the chat.
-The agent picks the matching recipe, generates an A2UI payload using Carbon web
-components, and the client renders it live using `@carbon/web-components`.
+```
+client (port 5173)
+  └── A2A JSON-RPC → server.js (port 10005)
+        └── Bob CLI
+              └── Local-Carbon-MCP → get_recipes
+                    └── recipeConverter → { a2ui: [...], data: {...} }
+        └── spliceData → stream A2A SSE → client renders Carbon components
+```
 
-## Recipes included
-
-| Recipe | Trigger phrases |
-|---|---|
-| **Latest transactions** | "latest transactions", "show my transactions" |
-| **Editor demo** | "dashboard", "editor demo", "system overview" |
-| **Selectors grid** | "filter metrics", "selectors", "cpu usage filter" |
-| **Conditional insights** | "server health", "conditional insights", "metrics" |
-| **Links view** | "hosts", "links view", "incident summary" |
-| **Latest transaction** | "transaction widget", "failed transactions" |
+Bob is the agent. It has `Local-Carbon-MCP` registered in its MCP settings,
+which points to `carbon-mcp-internal` running locally with `RECIPES_ENABLED=true`.
+Bob calls `get_recipes`, picks the best recipe, generates realistic data for
+every data-bound component, and returns a JSON envelope `{ a2ui, data }`.
+`server.js` splices the data into the `updateDataModel` messages and streams
+the result back as A2A SSE parts.
 
 ## Prerequisites
 
-- Python ≥ 3.10
-- [uv](https://github.com/astral-sh/uv) package manager
-- A Google Gemini API key **or** Vertex AI credentials
+- Node.js ≥ 20
+- Bob Shell with `Local-Carbon-MCP` registered in MCP settings, pointing to
+  `carbon-mcp-internal` running locally
+- `carbon-mcp-internal` running with `RECIPES_ENABLED=true` and `OIDC_ENFORCE=false`
+
+## carbon-mcp-internal setup
+
+In `carbon-mcp-internal/.env.local`:
+
+```
+RECIPES_ENABLED=true
+OIDC_ENFORCE=false
+```
+
+Then start it:
+
+```bash
+cd /path/to/carbon-mcp-internal
+npm run dev   # listens on 127.0.0.1:8080
+```
+
+## Bob MCP setup
+
+In Bob's MCP settings, add a server named **`Local-Carbon-MCP`** (or whatever
+you prefer, then set `BOB_MCP_SERVER` to match):
+
+```json
+"Local-Carbon-MCP": {
+  "type": "streamable-http",
+  "url": "http://127.0.0.1:8080/mcp",
+  "headers": { "Authorization": "Bearer <your-ibm-token>" },
+  "alwaysAllow": ["get_recipes"]
+}
+```
 
 ## Quick start
 
 ```bash
-# 1. Set your API key
+# Terminal 1 — carbon-mcp-internal
+cd /path/to/carbon-mcp-internal
+npm run dev
+
+# Terminal 2 — this agent
+cd samples/agent/adk/carbon-recipes
 cp .env.example .env
-# Edit .env and add GEMINI_API_KEY=...
+node server.js          # runs on port 10005
 
-# 2. Run the agent server (default port 10005)
-uv run .
+# Terminal 3 — Vite client (from repo root)
+cd samples/agent/adk/carbon-recipes/client
+yarn dev                # runs on port 5173
 
-# 3. Open the demo client in a browser
-open client/index.html
+# Open http://localhost:5173
 ```
 
-The client connects to `http://localhost:10005` and renders Carbon components.
+## Environment variables
 
-## Regenerating the catalog
-
-```bash
-# From repo root — regenerate catalog from @carbon/web-components
-node tools/generate-carbon-catalog.mjs
-
-# Regenerate A2UI examples from recipes.json
-node tools/recipe-to-a2ui-examples.mjs \
-  --recipes samples/agent/adk/carbon-recipes/recipes.json \
-  --out     samples/agent/adk/carbon-recipes/examples/0.9.1
-```
+| Variable | Default | Description |
+|---|---|---|
+| `PORT` | `10005` | Agent server port |
+| `BOB_MCP_SERVER` | `Local-Carbon-MCP` | Bob MCP server name for `get_recipes` |
+| `BOB_BIN` | `bob` | Path to Bob CLI binary |
+| `BOB_TIMEOUT_MS` | `60000` | Bob invocation timeout (ms) |
 
 ## Project layout
 
 ```
 carbon-recipes/
+├── server.js           # A2A shell: invokes Bob, splices data, streams SSE
+├── recipe-lookup.js    # Bob invocation: prompt → get_recipes → { a2ui, data }
 ├── catalog/
-│   └── carbon_catalog.json   # A2UI catalog (auto-generated from CEM)
-├── client/
-│   └── index.html            # Standalone HTML chat client
+│   └── carbon_catalog.json
+├── client/             # Vite/Lit chat + Carbon web components renderer
 ├── examples/
-│   └── 0.9.1/                # Few-shot A2UI examples per recipe
-├── recipes.json              # Source recipe definitions (schema v2.0.0)
-├── agent.py                  # CarbonRecipesAgent (A2A + ADK)
-├── agent_executor.py         # A2A AgentExecutor
-├── prompt_builder.py         # System prompt construction
-├── __main__.py               # Entry point (uvicorn server)
-├── pyproject.toml
+│   └── 0.9.1/          # Pre-built A2UI examples (reference only)
+├── package.json
 └── .env.example
 ```

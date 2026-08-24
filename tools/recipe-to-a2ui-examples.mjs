@@ -252,14 +252,31 @@ function recipeToA2ui(recipe) {
 function buildSeedData(recipe) {
   const data = {};
   for (const c of recipe.components) {
-    if (c.type === 'bigNumber') {
-      data[c.props.label ?? c.id] = {
+    if (c.type === 'bigNumber' && c.props.label != null) {
+      data[c.props.label] = {
         value: c.props.value,
         total: c.props.total,
       };
     }
-    if (c.type === 'containedList' && c.props.label) {
-      data[c.props.label] = [];
+    if (c.type === 'containedList') {
+      const key = c.props.label || 'list';
+      data[key] = [];
+    }
+    if (c.type === 'structuredList') {
+      const key = c.props.label || 'list';
+      data[key] = [];
+    }
+    if (c.type === 'dropdown' && c.props.titleText) {
+      data[c.props.titleText] = { items: [], selectedItem: null };
+    }
+    if (c.type === 'combobox' && c.props.titleText) {
+      data[c.props.titleText] = { items: [], selectedItem: null };
+    }
+    if (c.type === 'multiSelect' && c.props.titleText) {
+      data[c.props.titleText] = { items: [], selectedItems: [] };
+    }
+    if (c.type === 'dataTable' || c.type === 'table') {
+      data['table'] = { headers: [], rows: [] };
     }
   }
   return data;

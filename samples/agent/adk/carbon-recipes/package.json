@@ -1,0 +1,18 @@
+{
+  "name": "carbon-recipes-agent",
+  "version": "1.0.0",
+  "description": "Carbon Recipes A2UI agent — Node/Express, no Python, no LLM",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "node-pty": "^1.1.0"
+  }
+}

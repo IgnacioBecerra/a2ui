@@ -1,0 +1,34 @@
+{
+  "name": "@a2ui/carbon-recipes-client",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Carbon Recipes A2UI demo client",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "demo": "bash demo.sh",
+    "lint": "echo \"Workspace has no lint configuration.\"",
+    "lint:fix": "echo \"Workspace has no lint configuration.\"",
+    "test": "echo \"Workspace has no tests.\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@a2ui/lit": "workspace:*",
+    "@a2ui/web_core": "workspace:*",
+    "@carbon/charts": "^1.0.0",
+    "@carbon/ibm-products-web-components": "^0.45.0",
+    "@carbon/styles": "^1.0.0",
+    "@carbon/web-components": "^2.58.1",
+    "@lit/context": "^1.1.6",
+    "lit": "^3.3.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "typescript": "5.9.3",
+    "vite": "^6.0.0"
+  }
+}

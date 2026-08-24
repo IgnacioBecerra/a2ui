@@ -100,6 +100,10 @@
       "surfaceId": "links-view",
       "path": "/",
       "value": {
+        "table": {
+          "headers": [],
+          "rows": []
+        },
         "Incidents": [],
         "Action log": []
       }

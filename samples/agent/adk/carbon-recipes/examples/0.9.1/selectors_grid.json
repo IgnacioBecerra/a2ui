@@ -118,5 +118,30 @@
         }
       ]
     }
+  },
+  {
+    "version": "v0.9.1",
+    "updateDataModel": {
+      "surfaceId": "selectors-grid",
+      "path": "/",
+      "value": {
+        "Region": {
+          "items": [],
+          "selectedItem": null
+        },
+        "Host": {
+          "items": [],
+          "selectedItem": null
+        },
+        "Filter metric labels": {
+          "items": [],
+          "selectedItems": []
+        },
+        "table": {
+          "headers": [],
+          "rows": []
+        }
+      }
+    }
   }
 ]

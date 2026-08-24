@@ -10,6 +10,7 @@
     "renderers/react/*",
     "samples/client/angular",
     "samples/client/angular/projects/*",
+    "samples/agent/adk/carbon-recipes/client",
     "samples/client/lit",
     "samples/client/lit/*",
     "samples/client/react/*",
@@ -30,6 +31,8 @@
     "clean:all": "yarn workspaces foreach -A -p run clean"
   },
   "devDependencies": {
+    "@carbon/ibm-products-web-components": "^0.45.0",
+    "@carbon/web-components": "^2.61.0",
     "google-artifactregistry-auth": "^3.5.0",
     "prettier": "^3.8.4",
     "syncpack": "^13.0.0",

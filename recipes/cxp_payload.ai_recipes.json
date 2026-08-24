@@ -1,0 +1,1812 @@
+[
+  {
+    "_id": {
+      "$oid": "6a3edb8b01f95a44d4aa1fcf"
+    },
+    "name": "Latest transactions",
+    "description": "This layout represents the latest transactions displaying the successful transactions vs. the transactions that failed. ",
+    "tags": ["transactions", "list", "failed-transactions", "widget"],
+    "guardrails": "This layout is meant to be a fairly rigid roadmap of Carbon components to be used when comparing successful vs. failed transactions. Failed transaction data should populate the structured list. Success total should go into the BigNumber component on the left, failure totals go into the BigNumber component on the right. ",
+    "additional-context": "",
+    "usage-guidance": "",
+    "version": "1.0.0",
+    "changelog": "- created 6/24/26",
+    "schema-version": "2.0.0",
+    "status": "draft",
+    "carbon-version": "v11",
+    "library-type": "react",
+    "deploy-context": "",
+    "components": [
+      {
+        "id": "element-1782328168362-a1locc6jl",
+        "type": "span",
+        "props": {
+          "children": "Latest transactions",
+          "typeToken": "heading-03"
+        }
+      },
+      {
+        "id": "element-1782328170953-dfnh7weza",
+        "type": "span",
+        "props": {
+          "children": "Based on 19th Mar, 2026 09:21:00 - 09:51:40",
+          "typeToken": "body-compact-01"
+        }
+      },
+      {
+        "id": "element-1782328155128-5a0il9plc",
+        "type": "stack",
+        "props": {
+          "gap": 5,
+          "orientation": "vertical"
+        },
+        "childIds": [
+          "element-1782328168362-a1locc6jl",
+          "element-1782328170953-dfnh7weza"
+        ]
+      },
+      {
+        "id": "element-1782328124279-dygi21dzk",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 16
+        },
+        "childIds": ["element-1782328155128-5a0il9plc"]
+      },
+      {
+        "id": "element-1782328177612-xs81gwb1b",
+        "type": "bigNumber",
+        "props": {
+          "value": 2,
+          "total": 5,
+          "label": "Successful",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782328127087-pty5a7aqa",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 8
+        },
+        "childIds": ["element-1782328177612-xs81gwb1b"]
+      },
+      {
+        "id": "element-1782328180979-q5yka5m8q",
+        "type": "bigNumber",
+        "props": {
+          "value": 3,
+          "total": 5,
+          "label": "Failiures",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782328129679-v86mcvc3y",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 8
+        },
+        "childIds": ["element-1782328180979-q5yka5m8q"]
+      },
+      {
+        "id": "element-1782328210224-x59osv8b4",
+        "type": "span",
+        "props": {
+          "children": "Most recent errors",
+          "typeToken": "body-compact-01"
+        }
+      },
+      {
+        "id": "element-1782328216841-3tp68ctmc",
+        "type": "link",
+        "props": {
+          "href": "#",
+          "children": "Link",
+          "disabled": false
+        }
+      },
+      {
+        "id": "element-1782328198357-kwflt6ng7",
+        "type": "stack",
+        "props": {
+          "gap": 5,
+          "orientation": "horizontal"
+        },
+        "childIds": [
+          "element-1782328210224-x59osv8b4",
+          "element-1782328216841-3tp68ctmc"
+        ]
+      },
+      {
+        "id": "element-1782328133613-wls4suz74",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 16
+        },
+        "childIds": ["element-1782328198357-kwflt6ng7"]
+      },
+      {
+        "id": "element-1782329208880-bok3vq3wh",
+        "type": "structuredList",
+        "props": {
+          "selection": false,
+          "flush": false
+        }
+      },
+      {
+        "id": "element-1782328136345-r2d8wmkls",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 16
+        },
+        "childIds": ["element-1782329208880-bok3vq3wh"]
+      },
+      {
+        "id": "element-1782328121486-e23guy0d7",
+        "type": "grid",
+        "props": {
+          "condensed": false,
+          "fullWidth": true,
+          "narrow": false
+        },
+        "childIds": [
+          "element-1782328124279-dygi21dzk",
+          "element-1782328127087-pty5a7aqa",
+          "element-1782328129679-v86mcvc3y",
+          "element-1782328133613-wls4suz74",
+          "element-1782328136345-r2d8wmkls"
+        ]
+      }
+    ],
+    "createdAt": "2026-06-24T19:08:19.136Z",
+    "updatedAt": "2026-06-24T20:07:36.184Z"
+  },
+  {
+    "_id": {
+      "$oid": "6a3ee39e01f95a44d4aa1fd0"
+    },
+    "name": "ChartsView",
+    "description": "This is an example view showcasing many of the different Carbon Charts.",
+    "tags": ["charts", "showcase", "example"],
+    "guardrails": "Using the Carbon Grid, columns should be limited to 2 on a large screen and should stack vertically for medium and lower. ",
+    "additional-context": "This is an example for testing with the genUI framework",
+    "usage-guidance": "",
+    "version": "1.0.0",
+    "changelog": "",
+    "schema-version": "2.0.0",
+    "status": "draft",
+    "carbon-version": "v11",
+    "library-type": "react",
+    "deploy-context": "",
+    "components": [
+      {
+        "id": "element-1782484742675-eoykdusgo",
+        "type": "areaChart",
+        "props": {
+          "title": "Area Chart",
+          "height": "300px"
+        }
+      },
+      {
+        "id": "element-1782484683752-7pbtnps9p",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782484742675-eoykdusgo"]
+      },
+      {
+        "id": "element-1782426037668-5fmvtjhl8",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484683752-7pbtnps9p"]
+      },
+      {
+        "id": "element-1782484752392-wj51otfrv",
+        "type": "barChart",
+        "props": {
+          "title": "Bar Chart",
+          "height": "300px",
+          "chartType": "grouped"
+        }
+      },
+      {
+        "id": "element-1782484685984-aiycn7oou",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782484752392-wj51otfrv"]
+      },
+      {
+        "id": "element-1782426040801-4x1a5yrmo",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484685984-aiycn7oou"]
+      },
+      {
+        "id": "element-1782484763732-b343eja0u",
+        "type": "comboChart",
+        "props": {
+          "title": "Combo Chart",
+          "height": "300px"
+        }
+      },
+      {
+        "id": "element-1782484687651-kgievxtb7",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782484763732-b343eja0u"]
+      },
+      {
+        "id": "element-1782426055692-00gngt596",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484687651-kgievxtb7"]
+      },
+      {
+        "id": "element-1782488588012-hkintq78q",
+        "type": "stackedAreaChart",
+        "props": {
+          "title": "Stacked Area Chart",
+          "height": "300px"
+        }
+      },
+      {
+        "id": "element-1782484689267-eew1atc02",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488588012-hkintq78q"]
+      },
+      {
+        "id": "element-1782426057585-2ztr62z27",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484689267-eew1atc02"]
+      },
+      {
+        "id": "element-1782488609928-ucg1982bs",
+        "type": "barChart",
+        "props": {
+          "title": "Bar Chart",
+          "height": "300px",
+          "chartType": "grouped"
+        }
+      },
+      {
+        "id": "element-1782484690725-z46hpckbi",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488609928-ucg1982bs"]
+      },
+      {
+        "id": "element-1782426059731-k6ith2opk",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484690725-z46hpckbi"]
+      },
+      {
+        "id": "element-1782488629997-5kczt6dmi",
+        "type": "barChart",
+        "props": {
+          "title": "Bar Chart",
+          "height": "300px",
+          "chartType": "stacked"
+        }
+      },
+      {
+        "id": "element-1782484692435-pxnw6ozo4",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488629997-5kczt6dmi"]
+      },
+      {
+        "id": "element-1782426061801-d83q5m9pp",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484692435-pxnw6ozo4"]
+      },
+      {
+        "id": "element-1782488641155-quil9vaqt",
+        "type": "alluvialChart",
+        "props": {
+          "title": "Alluvial Chart",
+          "height": "400px"
+        }
+      },
+      {
+        "id": "element-1782484695417-k13fphjx4",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488641155-quil9vaqt"]
+      },
+      {
+        "id": "element-1782426063942-fjt1t6mhe",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484695417-k13fphjx4"]
+      },
+      {
+        "id": "element-1782488654429-vde5b0c7x",
+        "type": "boxplotChart",
+        "props": {
+          "title": "Boxplot Chart",
+          "height": "300px"
+        }
+      },
+      {
+        "id": "element-1782484697009-x8ch503nw",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488654429-vde5b0c7x"]
+      },
+      {
+        "id": "element-1782426066293-yjgruojhk",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484697009-x8ch503nw"]
+      },
+      {
+        "id": "element-1782488667605-mg0o5sqfg",
+        "type": "bulletChart",
+        "props": {
+          "title": "Bullet Chart",
+          "height": "251px"
+        }
+      },
+      {
+        "id": "element-1782484699068-8cxnxty3i",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488667605-mg0o5sqfg"]
+      },
+      {
+        "id": "element-1782426068734-rh7d3o7bx",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484699068-8cxnxty3i"]
+      },
+      {
+        "id": "element-1782488698496-6if7cirly",
+        "type": "circlePackChart",
+        "props": {
+          "title": "Circle Pack Chart",
+          "height": "400px"
+        }
+      },
+      {
+        "id": "element-1782484701260-nfhsttbhm",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488698496-6if7cirly"]
+      },
+      {
+        "id": "element-1782426070776-9ox6is6ic",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484701260-nfhsttbhm"]
+      },
+      {
+        "id": "element-1782488712596-6mp6jbiwz",
+        "type": "gaugeChart",
+        "props": {
+          "title": "Gauge Chart",
+          "height": "250px",
+          "gaugeType": "semi"
+        }
+      },
+      {
+        "id": "element-1782484703967-hl6l4p4va",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488712596-6mp6jbiwz"]
+      },
+      {
+        "id": "element-1782426072793-h8wrzw9s6",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484703967-hl6l4p4va"]
+      },
+      {
+        "id": "element-1782488724872-3ue68ez00",
+        "type": "heatmapChart",
+        "props": {
+          "title": "Heatmap Chart",
+          "height": "300px"
+        }
+      },
+      {
+        "id": "element-1782484705975-9iago5gu7",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488724872-3ue68ez00"]
+      },
+      {
+        "id": "element-1782426075010-bq79bb4of",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484705975-9iago5gu7"]
+      },
+      {
+        "id": "element-1782488743710-hckk0b6vf",
+        "type": "histogramChart",
+        "props": {
+          "title": "Histogram Chart",
+          "height": "300px"
+        }
+      },
+      {
+        "id": "element-1782484708226-xg2spanku",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488743710-hckk0b6vf"]
+      },
+      {
+        "id": "element-1782426077443-n9a8ftuu2",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484708226-xg2spanku"]
+      },
+      {
+        "id": "element-1782488765639-2rdwoc2a1",
+        "type": "pieChart",
+        "props": {
+          "title": "Pie Chart",
+          "height": "300px"
+        }
+      },
+      {
+        "id": "element-1782484710009-f6fwzxzer",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488765639-2rdwoc2a1"]
+      },
+      {
+        "id": "element-1782426149445-m1glt4jyl",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484710009-f6fwzxzer"]
+      },
+      {
+        "id": "element-1782488804430-hqocu11e8",
+        "type": "radarChart",
+        "props": {
+          "title": "Radar Chart",
+          "height": "300px"
+        }
+      },
+      {
+        "id": "element-1782484713650-oxpuczr6y",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488804430-hqocu11e8"]
+      },
+      {
+        "id": "element-1782426154405-qlx3uyvdm",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484713650-oxpuczr6y"]
+      },
+      {
+        "id": "element-1782488813623-j2qh7nf32",
+        "type": "treemapChart",
+        "props": {
+          "title": "Treemap Chart",
+          "height": "400px"
+        }
+      },
+      {
+        "id": "element-1782484715516-bdcfx1wxv",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488813623-j2qh7nf32"]
+      },
+      {
+        "id": "element-1782426156540-2lz3voqbm",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484715516-bdcfx1wxv"]
+      },
+      {
+        "id": "element-1782488827857-icelye46w",
+        "type": "meterChart",
+        "props": {
+          "title": "Meter Chart",
+          "height": "100px"
+        }
+      },
+      {
+        "id": "element-1782484720226-8d3m1z5ma",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488827857-icelye46w"]
+      },
+      {
+        "id": "element-1782426159517-rmzswe957",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484720226-8d3m1z5ma"]
+      },
+      {
+        "id": "element-1782488838723-2xjyg8htp",
+        "type": "lollipopChart",
+        "props": {
+          "title": "Lollipop Chart",
+          "height": "300px"
+        }
+      },
+      {
+        "id": "element-1782484722435-c51jrc97i",
+        "type": "tile",
+        "props": {
+          "light": false
+        },
+        "childIds": ["element-1782488838723-2xjyg8htp"]
+      },
+      {
+        "id": "element-1782426162198-uf18b19xa",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782484722435-c51jrc97i"]
+      },
+      {
+        "id": "element-1782426035140-bspl48rf0",
+        "type": "grid",
+        "props": {
+          "condensed": false,
+          "fullWidth": true,
+          "narrow": false
+        },
+        "childIds": [
+          "element-1782426037668-5fmvtjhl8",
+          "element-1782426040801-4x1a5yrmo",
+          "element-1782426055692-00gngt596",
+          "element-1782426057585-2ztr62z27",
+          "element-1782426059731-k6ith2opk",
+          "element-1782426061801-d83q5m9pp",
+          "element-1782426063942-fjt1t6mhe",
+          "element-1782426066293-yjgruojhk",
+          "element-1782426068734-rh7d3o7bx",
+          "element-1782426070776-9ox6is6ic",
+          "element-1782426072793-h8wrzw9s6",
+          "element-1782426075010-bq79bb4of",
+          "element-1782426077443-n9a8ftuu2",
+          "element-1782426149445-m1glt4jyl",
+          "element-1782426154405-qlx3uyvdm",
+          "element-1782426156540-2lz3voqbm",
+          "element-1782426159517-rmzswe957",
+          "element-1782426162198-uf18b19xa"
+        ]
+      }
+    ],
+    "createdAt": "2026-06-25T22:20:28.079Z",
+    "updatedAt": "2026-06-26T15:47:23.098Z"
+  },
+  {
+    "_id": {
+      "$oid": "6a3ee3f401f95a44d4aa1fd1"
+    },
+    "type": "ai-recipe",
+    "name": "Editor demo",
+    "description": "This recipe is to showcase some simple cards along with charts in a dashboard experience. ",
+    "tags": ["data-visualization", "dashboard", "cards", "charts"],
+    "guardrails": "- Render the cards in a 3 column layout followed by a grid of charts. \n- The \"incident summary\" Tile has a ContainedList which should list out the most recent incidents. This list should be no longer than the 5 most recent elements.",
+    "additional-context": "",
+    "usage-guidance": "",
+    "version": "1.0.0",
+    "changelog": "",
+    "schema-version": "2.0.0",
+    "status": "draft",
+    "carbon-version": "v11",
+    "library-type": "react",
+    "deploy-context": "",
+    "components": [
+      {
+        "id": "element-1782492648832-20cobwp7d",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "CPU Usage",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782492625503-g96mjqixr",
+        "type": "tile",
+        "props": {
+          "title": "CPU Usage",
+          "light": false
+        },
+        "childIds": ["element-1782492648832-20cobwp7d"]
+      },
+      {
+        "id": "element-1782492504858-1oxrqc96q",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 4
+        },
+        "childIds": ["element-1782492625503-g96mjqixr"]
+      },
+      {
+        "id": "element-1782492719624-7um04oskp",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Memory usage",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782492628568-08cv7q6ap",
+        "type": "tile",
+        "props": {
+          "title": "Memory Usage",
+          "light": false
+        },
+        "childIds": ["element-1782492719624-7um04oskp"]
+      },
+      {
+        "id": "element-1782492508026-uuhtpggey",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 4
+        },
+        "childIds": ["element-1782492628568-08cv7q6ap"]
+      },
+      {
+        "id": "element-1782492732381-lrkfh2axe",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Active servers",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782492630827-yc38jmdwe",
+        "type": "tile",
+        "props": {
+          "title": "Active Servers",
+          "light": false
+        },
+        "childIds": ["element-1782492732381-lrkfh2axe"]
+      },
+      {
+        "id": "element-1782492510209-56ewyqfyx",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 8
+        },
+        "childIds": ["element-1782492630827-yc38jmdwe"]
+      },
+      {
+        "id": "element-1782492803682-ggiqfv47p",
+        "type": "donutChart",
+        "props": {
+          "title": "Browser market share",
+          "height": "400px"
+        }
+      },
+      {
+        "id": "element-1782492779557-8kbqgb1v6",
+        "type": "tile",
+        "props": {
+          "title": "Browser Market Share",
+          "light": false
+        },
+        "childIds": ["element-1782492803682-ggiqfv47p"]
+      },
+      {
+        "id": "element-1782492572397-ah40mvlon",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782492779557-8kbqgb1v6"]
+      },
+      {
+        "id": "element-1782492867454-pjc6lzrfp",
+        "type": "areaChart",
+        "props": {
+          "title": "Area Chart",
+          "height": "400px"
+        }
+      },
+      {
+        "id": "element-1782492847069-g8yb8k860",
+        "type": "tile",
+        "props": {
+          "title": "Time Series",
+          "light": false
+        },
+        "childIds": ["element-1782492867454-pjc6lzrfp"]
+      },
+      {
+        "id": "element-1782492587739-a6ktiu9qo",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 8
+        },
+        "childIds": ["element-1782492847069-g8yb8k860"]
+      },
+      {
+        "id": "element-1782493213750-tpyiuz853",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Daily orders",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782492898183-wvb5g5r3d",
+        "type": "tile",
+        "props": {
+          "title": "Daily orders",
+          "light": false
+        },
+        "childIds": ["element-1782493213750-tpyiuz853"]
+      },
+      {
+        "id": "element-1782492599082-fcanufkdq",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 4
+        },
+        "childIds": ["element-1782492898183-wvb5g5r3d"]
+      },
+      {
+        "id": "element-1782493231117-mvanval8s",
+        "type": "donutChart",
+        "props": {
+          "title": "Score by team",
+          "height": "320px"
+        }
+      },
+      {
+        "id": "element-1782493145829-3y4cl5c8b",
+        "type": "tile",
+        "props": {
+          "title": "Top Teams (top-3 + Other)",
+          "light": false
+        },
+        "childIds": ["element-1782493231117-mvanval8s"]
+      },
+      {
+        "id": "element-1782493014828-q208pigbm",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 6
+        },
+        "childIds": ["element-1782493145829-3y4cl5c8b"]
+      },
+      {
+        "id": "element-1782494957144-rblcrud0r",
+        "type": "containedList",
+        "props": {
+          "label": "List title",
+          "kind": "on-page",
+          "size": "lg"
+        }
+      },
+      {
+        "id": "element-1782493163612-1ytdczt64",
+        "type": "tile",
+        "props": {
+          "title": "Incident summary (agent SSE)",
+          "light": false
+        },
+        "childIds": ["element-1782494957144-rblcrud0r"]
+      },
+      {
+        "id": "element-1782493087842-xoqj9mbzo",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 6
+        },
+        "childIds": ["element-1782493163612-1ytdczt64"]
+      },
+      {
+        "id": "element-1782494888826-naypir0wk",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Throughput",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782494890867-gfuow2im6",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Latency",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782494893093-m7rmh9jh2",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Total requests",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782494879002-zybg2f8a9",
+        "type": "stack",
+        "props": {
+          "gap": 13,
+          "orientation": "horizontal"
+        },
+        "childIds": [
+          "element-1782494888826-naypir0wk",
+          "element-1782494890867-gfuow2im6",
+          "element-1782494893093-m7rmh9jh2"
+        ]
+      },
+      {
+        "id": "element-1782493199592-0ltmwvrno",
+        "type": "tile",
+        "props": {
+          "title": "Performance metrics",
+          "light": false
+        },
+        "childIds": ["element-1782494879002-zybg2f8a9"]
+      },
+      {
+        "id": "element-1782493115241-sddb9ve9e",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 16
+        },
+        "childIds": ["element-1782493199592-0ltmwvrno"]
+      },
+      {
+        "id": "element-1782492497664-743ky9hy1",
+        "type": "grid",
+        "props": {
+          "condensed": false,
+          "fullWidth": true,
+          "narrow": false
+        },
+        "childIds": [
+          "element-1782492504858-1oxrqc96q",
+          "element-1782492508026-uuhtpggey",
+          "element-1782492510209-56ewyqfyx",
+          "element-1782492572397-ah40mvlon",
+          "element-1782492587739-a6ktiu9qo",
+          "element-1782492599082-fcanufkdq",
+          "element-1782493014828-q208pigbm",
+          "element-1782493087842-xoqj9mbzo",
+          "element-1782493115241-sddb9ve9e"
+        ]
+      }
+    ],
+    "createdAt": "2026-06-26T16:47:46.764Z",
+    "updatedAt": "2026-06-26T17:52:54.460Z"
+  },
+  {
+    "_id": {
+      "$oid": "6a3ee40101f95a44d4aa1fd2"
+    },
+    "type": "ai-recipe",
+    "name": "Selectors grid",
+    "description": "The selectors grid should work as a filter for metrics such as CPU Usage. ",
+    "tags": ["filtered-list", "metrics", "table"],
+    "guardrails": "The three filters on the data should filter by:\n- Region\n- Host\n- By tag entered by the user\n\nThe DataTable should be used to fill in the data, but should be filtered by the host, severity, and region.",
+    "additional-context": "When rendering the MultiSelect for filtering metric labels, use the following data to populate the items:\n[{ id: 'CPU Usage', text: 'CPU Usage' }, { id: 'Memory Usage', text: 'Memory Usage' }, { id: 'Disk I/O', text: 'Disk I/O' }]",
+    "usage-guidance": "",
+    "version": "1.0.0",
+    "changelog": "",
+    "schema-version": "2.0.0",
+    "status": "draft",
+    "carbon-version": "v11",
+    "library-type": "react",
+    "deploy-context": "",
+    "components": [
+      {
+        "id": "element-1782497920391-axrz30rl0",
+        "type": "dropdown",
+        "props": {
+          "titleText": "Region",
+          "label": "Select an region",
+          "size": "md",
+          "disabled": false,
+          "invalid": false
+        }
+      },
+      {
+        "id": "element-1782497913806-exlmybqp1",
+        "type": "tile",
+        "props": {
+          "title": "Region (data-bound items)",
+          "light": false
+        },
+        "childIds": ["element-1782497920391-axrz30rl0"]
+      },
+      {
+        "id": "element-1782497872598-4cyjhpu0n",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 5
+        },
+        "childIds": ["element-1782497913806-exlmybqp1"]
+      },
+      {
+        "id": "element-1782498470981-5ox51zj7y",
+        "type": "combobox",
+        "props": {
+          "titleText": "Host",
+          "placeholder": "Search hosts...",
+          "size": "md",
+          "disabled": false,
+          "invalid": false
+        }
+      },
+      {
+        "id": "element-1782497982901-0k94a7dem",
+        "type": "tile",
+        "props": {
+          "title": "Host (type-to-filter)",
+          "light": false
+        },
+        "childIds": ["element-1782498470981-5ox51zj7y"]
+      },
+      {
+        "id": "element-1782497875370-cna7n79ct",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 5
+        },
+        "childIds": ["element-1782497982901-0k94a7dem"]
+      },
+      {
+        "id": "element-1782498795026-m5f3nuc9h",
+        "type": "multiSelect",
+        "props": {
+          "titleText": "Filter metric labels",
+          "label": "Select labels...",
+          "size": "md",
+          "disabled": false,
+          "invalid": false
+        }
+      },
+      {
+        "id": "element-1782498564239-14b7pa144",
+        "type": "tile",
+        "props": {
+          "title": "Metric labels (multi-select)",
+          "light": false
+        },
+        "childIds": ["element-1782498795026-m5f3nuc9h"]
+      },
+      {
+        "id": "element-1782497878160-w4zj9rv6r",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 6
+        },
+        "childIds": ["element-1782498564239-14b7pa144"]
+      },
+      {
+        "id": "element-1782499021793-z0t7id93c",
+        "type": "dataTable",
+        "props": {
+          "size": "md",
+          "useZebraStyles": false,
+          "stickyHeader": false
+        }
+      },
+      {
+        "id": "element-1782498995247-unw8qmpv1",
+        "type": "tile",
+        "props": {
+          "title": "Filtered metrics (POST /api/metrics/query)",
+          "light": false
+        },
+        "childIds": ["element-1782499021793-z0t7id93c"]
+      },
+      {
+        "id": "element-1782497880803-xlzm0baf4",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 16
+        },
+        "childIds": ["element-1782498995247-unw8qmpv1"]
+      },
+      {
+        "id": "element-1782497850552-awfhp3he5",
+        "type": "grid",
+        "props": {
+          "condensed": false,
+          "fullWidth": true,
+          "narrow": false
+        },
+        "childIds": [
+          "element-1782497872598-4cyjhpu0n",
+          "element-1782497875370-cna7n79ct",
+          "element-1782497878160-w4zj9rv6r",
+          "element-1782497880803-xlzm0baf4"
+        ]
+      }
+    ],
+    "createdAt": "2026-06-26T18:17:12.075Z",
+    "updatedAt": "2026-06-26T18:38:27.732Z"
+  },
+  {
+    "_id": {
+      "$oid": "6a3ee40901f95a44d4aa1fd3"
+    },
+    "type": "ai-recipe",
+    "name": "Conditional insights",
+    "description": "This view is used to provide conditional insights about server health. Should be used to show if values are within a safe threshold. ",
+    "tags": ["dashboard", "data-tiles", "server-health"],
+    "guardrails": "Tiles should all be contained in a 4 column type grid displaying values for specific parameters. ",
+    "additional-context": "",
+    "usage-guidance": "",
+    "version": "1.0.0",
+    "changelog": "",
+    "schema-version": "2.0.0",
+    "status": "draft",
+    "carbon-version": "v11",
+    "library-type": "react",
+    "deploy-context": "",
+    "components": [
+      {
+        "id": "element-1782499527421-bc5af8ecy",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "CPU",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782499508920-t95e2gp0h",
+        "type": "tile",
+        "props": {
+          "title": "CPU Usage",
+          "light": false
+        },
+        "childIds": ["element-1782499527421-bc5af8ecy"]
+      },
+      {
+        "id": "element-1782499439259-pu71lobfd",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 4
+        },
+        "childIds": ["element-1782499508920-t95e2gp0h"]
+      },
+      {
+        "id": "element-1782499529062-y8bymzgpr",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Memory",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782499511062-ovgkynxdx",
+        "type": "tile",
+        "props": {
+          "title": "Memory",
+          "light": false
+        },
+        "childIds": ["element-1782499529062-y8bymzgpr"]
+      },
+      {
+        "id": "element-1782499441225-lgu3pqsdh",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 4
+        },
+        "childIds": ["element-1782499511062-ovgkynxdx"]
+      },
+      {
+        "id": "element-1782499531071-dzou3wgll",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Errors",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782499513229-2tqjs1b38",
+        "type": "tile",
+        "props": {
+          "title": "Error Rate",
+          "light": false
+        },
+        "childIds": ["element-1782499531071-dzou3wgll"]
+      },
+      {
+        "id": "element-1782499443334-6tjzgzcvg",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 4
+        },
+        "childIds": ["element-1782499513229-2tqjs1b38"]
+      },
+      {
+        "id": "element-1782499533163-e4k76qqdb",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Latency",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782499515479-yy6f4qi8u",
+        "type": "tile",
+        "props": {
+          "title": "P99 Latency",
+          "light": false
+        },
+        "childIds": ["element-1782499533163-e4k76qqdb"]
+      },
+      {
+        "id": "element-1782499445275-iixm9ktf9",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 4
+        },
+        "childIds": ["element-1782499515479-yy6f4qi8u"]
+      },
+      {
+        "id": "element-1782499534904-um5nmfsot",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Requests",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782499517396-wj3g01lyd",
+        "type": "tile",
+        "props": {
+          "title": "Requests / min",
+          "light": false
+        },
+        "childIds": ["element-1782499534904-um5nmfsot"]
+      },
+      {
+        "id": "element-1782499447290-dzc6q1mdd",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 4
+        },
+        "childIds": ["element-1782499517396-wj3g01lyd"]
+      },
+      {
+        "id": "element-1782499536295-bc19yyj6x",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Uptime",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782499518988-5lmg9dmbc",
+        "type": "tile",
+        "props": {
+          "title": "Uptime",
+          "light": false
+        },
+        "childIds": ["element-1782499536295-bc19yyj6x"]
+      },
+      {
+        "id": "element-1782499448892-pwbd29ohz",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 4
+        },
+        "childIds": ["element-1782499518988-5lmg9dmbc"]
+      },
+      {
+        "id": "element-1782499538121-gr5ynx8bl",
+        "type": "bigNumber",
+        "props": {
+          "value": 5,
+          "total": 13,
+          "label": "Disk",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782499520821-uo6tcaodd",
+        "type": "tile",
+        "props": {
+          "title": "Disk Usage",
+          "light": false
+        },
+        "childIds": ["element-1782499538121-gr5ynx8bl"]
+      },
+      {
+        "id": "element-1782499450892-a79ifamo7",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 4
+        },
+        "childIds": ["element-1782499520821-uo6tcaodd"]
+      },
+      {
+        "id": "element-1782499437616-d1uguwfub",
+        "type": "grid",
+        "props": {
+          "condensed": false,
+          "fullWidth": true,
+          "narrow": false
+        },
+        "childIds": [
+          "element-1782499439259-pu71lobfd",
+          "element-1782499441225-lgu3pqsdh",
+          "element-1782499443334-6tjzgzcvg",
+          "element-1782499445275-iixm9ktf9",
+          "element-1782499447290-dzc6q1mdd",
+          "element-1782499448892-pwbd29ohz",
+          "element-1782499450892-a79ifamo7"
+        ]
+      }
+    ],
+    "createdAt": "2026-06-26T18:43:45.455Z",
+    "updatedAt": "2026-06-26T18:50:15.718Z"
+  },
+  {
+    "_id": {
+      "$oid": "6a3ee41501f95a44d4aa1fd4"
+    },
+    "type": "ai-recipe",
+    "name": "Links view",
+    "description": "View displaying a list of hosts as well as an incidents summary. ",
+    "tags": ["table", "incidents-list", "hosts", "dashboard"],
+    "guardrails": "List of hosts should populate the data table. ",
+    "additional-context": "",
+    "usage-guidance": "",
+    "version": "1.0.0",
+    "changelog": "",
+    "schema-version": "2.0.0",
+    "status": "draft",
+    "carbon-version": "v11",
+    "library-type": "react",
+    "deploy-context": "",
+    "components": [
+      {
+        "id": "element-1782501009347-xnk3tou0v",
+        "type": "dataTable",
+        "props": {
+          "size": "md",
+          "useZebraStyles": false,
+          "stickyHeader": false
+        }
+      },
+      {
+        "id": "element-1782500719076-dgk4llcyx",
+        "type": "tile",
+        "props": {
+          "title": "Hosts (link cells)",
+          "light": false
+        },
+        "childIds": ["element-1782501009347-xnk3tou0v"]
+      },
+      {
+        "id": "element-1782499998840-1q7zbz2py",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 10
+        },
+        "childIds": ["element-1782500719076-dgk4llcyx"]
+      },
+      {
+        "id": "element-1782501062156-cvpepxcc7",
+        "type": "containedList",
+        "props": {
+          "label": "List title",
+          "kind": "on-page",
+          "size": "lg"
+        }
+      },
+      {
+        "id": "element-1782500721251-6d2sq9akr",
+        "type": "tile",
+        "props": {
+          "title": "Incident summary",
+          "light": false
+        },
+        "childIds": ["element-1782501062156-cvpepxcc7"]
+      },
+      {
+        "id": "element-1782500000935-z1haudig1",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 6
+        },
+        "childIds": ["element-1782500721251-6d2sq9akr"]
+      },
+      {
+        "id": "element-1782501165370-sb6mak88e",
+        "type": "containedList",
+        "props": {
+          "label": "List title",
+          "kind": "on-page",
+          "size": "lg"
+        }
+      },
+      {
+        "id": "element-1782501151220-ju1h9dlr6",
+        "type": "tile",
+        "props": {
+          "title": "Action log",
+          "light": false
+        },
+        "childIds": ["element-1782501165370-sb6mak88e"]
+      },
+      {
+        "id": "element-1782501144670-ebx7qt4dx",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 16
+        },
+        "childIds": ["element-1782501151220-ju1h9dlr6"]
+      },
+      {
+        "id": "element-1782499996725-jy85vp11i",
+        "type": "grid",
+        "props": {
+          "condensed": false,
+          "fullWidth": true,
+          "narrow": false
+        },
+        "childIds": [
+          "element-1782499998840-1q7zbz2py",
+          "element-1782500000935-z1haudig1",
+          "element-1782501144670-ebx7qt4dx"
+        ]
+      }
+    ],
+    "createdAt": "2026-06-26T18:52:59.429Z",
+    "updatedAt": "2026-06-26T19:23:58.607Z"
+  },
+  {
+    "_id": {
+      "$oid": "6a3ee42201f95a44d4aa1fd5"
+    },
+    "type": "ai-recipe",
+    "name": "Latest transaction",
+    "description": "This widget is used to show the latest successful and failed transactions in a system. ",
+    "tags": ["widget", "transactions", "list"],
+    "guardrails": "- Most recent errors (ContainedList component) should be limited to the 5 most recent errored transactions. \n- The span that begins with 'Based on...' should give a date/time range on the transaction data. Here is an example of what that should look like: \"Based on 19th Mar, 2026 09:21:00 - 09:51:40\"",
+    "additional-context": "",
+    "usage-guidance": "",
+    "version": "1.0.0",
+    "changelog": "",
+    "schema-version": "2.0.0",
+    "status": "draft",
+    "carbon-version": "v11",
+    "library-type": "react",
+    "deploy-context": "",
+    "components": [
+      {
+        "id": "element-1782504691552-ljly35jkt",
+        "type": "span",
+        "props": {
+          "children": "Latest transactions",
+          "typeToken": "body-compact-01"
+        }
+      },
+      {
+        "id": "element-1782504701135-ah2h4fnxu",
+        "type": "span",
+        "props": {
+          "children": "Based on...",
+          "typeToken": "body-compact-01"
+        }
+      },
+      {
+        "id": "element-1782504686897-jnznfqep2",
+        "type": "stack",
+        "props": {
+          "gap": 5,
+          "orientation": "vertical"
+        },
+        "childIds": [
+          "element-1782504691552-ljly35jkt",
+          "element-1782504701135-ah2h4fnxu"
+        ]
+      },
+      {
+        "id": "element-1782504661160-wswhaz8zb",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 16
+        },
+        "childIds": ["element-1782504686897-jnznfqep2"]
+      },
+      {
+        "id": "element-1782504870981-3eyqy53mb",
+        "type": "bigNumber",
+        "props": {
+          "value": 2,
+          "total": 5,
+          "label": "Successful",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": false,
+          "loading": false,
+          "fractionDigits": 1,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782504668577-irfujqcqn",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 8
+        },
+        "childIds": ["element-1782504870981-3eyqy53mb"]
+      },
+      {
+        "id": "element-1782504873163-ucrpcmsgd",
+        "type": "bigNumber",
+        "props": {
+          "value": 3,
+          "total": 5,
+          "label": "Failures",
+          "size": "default",
+          "percentage": false,
+          "trending": false,
+          "truncate": true,
+          "loading": false,
+          "fractionDigits": 0,
+          "locale": "en-US"
+        }
+      },
+      {
+        "id": "element-1782504672702-biwvcaw2a",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 4,
+          "lg": 8
+        },
+        "childIds": ["element-1782504873163-ucrpcmsgd"]
+      },
+      {
+        "id": "element-1782505085981-9stcpefka",
+        "type": "link",
+        "props": {
+          "href": "#",
+          "children": "View all",
+          "disabled": false
+        }
+      },
+      {
+        "id": "element-1782504847807-cjogwwxkn",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 16
+        },
+        "childIds": ["element-1782505085981-9stcpefka"]
+      },
+      {
+        "id": "element-1782505078288-dt573s8eo",
+        "type": "containedList",
+        "props": {
+          "label": "Most recent errors",
+          "kind": "on-page",
+          "size": "lg"
+        }
+      },
+      {
+        "id": "element-1782505053723-6303sgwne",
+        "type": "column",
+        "props": {
+          "sm": 4,
+          "md": 8,
+          "lg": 16
+        },
+        "childIds": ["element-1782505078288-dt573s8eo"]
+      },
+      {
+        "id": "element-1782504659160-2uou3mtue",
+        "type": "grid",
+        "props": {
+          "condensed": false,
+          "fullWidth": true,
+          "narrow": false
+        },
+        "childIds": [
+          "element-1782504661160-wswhaz8zb",
+          "element-1782504668577-irfujqcqn",
+          "element-1782504672702-biwvcaw2a",
+          "element-1782504847807-cjogwwxkn",
+          "element-1782505053723-6303sgwne"
+        ]
+      }
+    ],
+    "createdAt": "2026-06-26T20:10:52.425Z",
+    "updatedAt": "2026-06-26T20:18:38.388Z"
+  }
+]
